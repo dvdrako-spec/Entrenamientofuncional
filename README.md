@@ -30,8 +30,9 @@ npm test    # pruebas del cuerpo 3D (Node 20 o posterior)
 |---|---|
 | `index.html` | Pantallas y textos |
 | `css/estilos.css` | Estilos, tema claro y oscuro |
-| `js/cuerpo.js` | Malla del cuerpo, huesos, cinemática inversa y movimientos |
+| `js/cuerpo.js` | Personaje (piel, ropa, cabeza, zapatillas), huesos, cinemática inversa y movimientos |
 | `js/app.js` | Ejercicios, temporizador, progreso, datos y escena 3D |
+| `texturas/atleta.jpg` | Colores del personaje, sacados de una lámina de referencia creada con IA (Gemini) |
 | `sw.js`, `manifest.json` | Instalación y uso sin conexión |
 | `pruebas/` | Mallas cerradas y apoyos firmes en cada movimiento |
 | `vendor/`, `fuentes/` | three.js y tipografías, con sus licencias |

@@ -196,7 +196,7 @@ $('cl').onclick=()=>{slow=!slow;$('cl').setAttribute('aria-pressed',slow)};$('cm
  s.onpointermove=e=>{if(!on||!cur)return;az=(az??cur.cam[0])-(e.clientX-x)*.55;if(e.pointerType==='mouse')tilt=Math.max(-14,Math.min(55,tilt+(e.clientY-y)*.3));x=e.clientX;y=e.clientY};s.onpointerup=s.onpointercancel=()=>on=0}
 let cur=null;
 function scene3d(){
-  const B=crearCuerpo(),st=$('stage'),r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;st.prepend(r.domElement);$('msg').hidden=true;
+  const B=crearCuerpo('texturas/atleta.jpg'),st=$('stage'),r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;st.prepend(r.domElement);$('msg').hidden=true;
   const s=new THREE.Scene(),hemi=new THREE.HemisphereLight('#ffffff','#7d8580',1.55),d=new THREE.DirectionalLight('#fff3e2',2.3),rim=new THREE.DirectionalLight('#9fdcea',1.1);
   d.position.set(1.7,3.8,2.5);d.castShadow=true;d.shadow.mapSize.set(1024,1024);Object.assign(d.shadow.camera,{left:-1.5,right:1.5,top:1.9,bottom:-1.5,near:.5,far:9});d.shadow.normalBias=.018;d.shadow.radius=4;rim.position.set(-2.4,2,-2.6);s.add(B.root,hemi,d,rim);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.ShadowMaterial({opacity:.3}));fl.rotation.x=-Math.PI/2;fl.position.y=.0005;fl.receiveShadow=true;s.add(fl);

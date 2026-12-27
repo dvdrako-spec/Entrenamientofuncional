@@ -1,6 +1,6 @@
 // Primero la red (siempre la última versión); si no hay conexión, la copia guardada.
-const CACHE='entreno15-1';
-const FILES=['./','css/estilos.css','js/cuerpo.js','js/app.js','vendor/three.min.js','fuentes/plus-jakarta-sans-latin-wght-normal.woff2','fuentes/jetbrains-mono-latin-wght-normal.woff2','iconos/icono.svg','iconos/icono-192.png','manifest.json'];
+const CACHE='entreno15-2';
+const FILES=['./','css/estilos.css','js/cuerpo.js','js/app.js','vendor/three.min.js','texturas/atleta.jpg','fuentes/plus-jakarta-sans-latin-wght-normal.woff2','fuentes/jetbrains-mono-latin-wght-normal.woff2','iconos/icono.svg','iconos/icono-192.png','manifest.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('entreno15-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
