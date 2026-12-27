@@ -3,7 +3,7 @@
 import{EJERCICIOS,RITMOS,LIMITES,VOLUMENES}from'../datos/ejercicios.js';
 import{HABITOS}from'../datos/comida.js';
 import{detectarEnfoque}from'./rutina.js';
-import{limitar}from'./formato.js';
+import{limitar,dia,lunes}from'./formato.js';
 
 const CLAVE_CFG='entreno15_v4',CLAVES_ANTIGUAS=['entreno15_v3','entreno15_v2','entreno15'];
 const CLAVE_HIST='entreno15_hist_v3',CLAVE_SESION='entreno15_sesion',CLAVE_MENU='menu_v1';
@@ -113,4 +113,12 @@ export const sesionGuardada={
 export function menuDeLaSemana(claveLunes){
   const s=leer(CLAVE_MENU)?.sem?.[claveLunes];
   return Array.isArray(s?.n)&&s.n.length===14&&Array.isArray(s.m)?s:null;
+}
+/* Qué menú enseñar hoy: el confirmado de esta semana; si no, el confirmado de la próxima; si no, avisa del que falta por confirmar */
+export function menuVigente(hoy){
+  const semanas=[0,7].map(o=>{const clave=dia(lunes(hoy,o));return{clave,menu:menuDeLaSemana(clave)}});
+  if(semanas[0].menu?.ok)return{estado:'hoy',...semanas[0]};
+  if(semanas[1].menu?.ok)return{estado:'proxima',...semanas[1]};
+  const b=semanas[(hoy.getDay()+6)%7>=4?1:0]; // de viernes a domingo se planea la semana siguiente, como en menu.js
+  return b.menu?{estado:'borrador',...b}:{estado:'nada'};
 }

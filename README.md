@@ -10,11 +10,11 @@ Web para entrenar en casa sin material: 10 ejercicios por intervalos, un entrena
 - **Temporizador:** pitidos que se mezclan con la música, voz y vibración opcionales, y pantalla entera de color según la fase, que se vacía con el tiempo para verlo de reojo.
 - **Rutina:** cinco ritmos, enfoques por zona y rutina propia.
 - **Progreso:** dos partes. Entrenos: objetivo semanal, racha, músculos trabajados e historial. Cuerpo: peso, IMC, cintura entre altura y calorías, con la explicación de cada número.
-- **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando y se manda por WhatsApp. El menú viaja dentro del enlace. Incluye lista de la compra.
+- **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando, se confirma y se manda por WhatsApp. La app enseña el menú confirmado. El menú viaja dentro del enlace. Incluye lista de la compra.
 - **Comida:** plato del día según el menú, hábitos diarios y necesidades orientativas de calorías y proteína.
 - **Sin conexión:** se puede instalar en el móvil cuando se sirve por HTTPS.
 
-Los datos se guardan solo en el navegador (`localStorage`). No hay servidor, cuentas ni analítica. En Ajustes se pueden copiar y restaurar.
+Los datos se guardan en el navegador (`localStorage`). No hay analítica ni servidor propio. En Ajustes se pueden copiar y restaurar, y también conectar una hoja de cálculo de Google de cada persona para tener lo mismo en varios dispositivos: los pasos están en [`hoja/LEEME.md`](hoja/LEEME.md).
 
 ## Usarla en local
 
@@ -39,6 +39,7 @@ Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3
 | `js/vistas/` | Un archivo por pantalla, más `navegacion.js`, `controles.js` y `entrenador.js` (une la app con el 3D) |
 | `js/3d/` | `escena.js` (luz, suelo y cámara), `cuerpo.js`, `modelo.js` (lee el personaje), `anatomia.js`, `materiales.js`, `cinematica.js`, `curvas.js`, `transiciones.js` y `movimientos/` |
 | `modelos/` y `texturas/` | Personaje: cuerpo, ropa y pelo de [MakeHuman](https://static.makehumancommunity.org/about/license.html) (CC0), adaptados a la lámina de referencia. Se generan con `herramientas/personaje/` |
+| `hoja/codigo.gs`, `js/nucleo/nube.js` | Copia en Google Sheets: el código que va en la hoja y la parte de la web que envía y recibe |
 | `menu/` | Menú semanal; los platos están en `platos.js` |
 | `sw.js`, `manifest.json` | Instalación y uso sin conexión |
 | `pruebas/`, `herramientas/` | Pruebas y preparación de cada versión |
@@ -50,7 +51,9 @@ Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3
 
 **Color:** amarillo es trabajo y días entrenados, petróleo es cambio de ejercicio y rojo son los músculos. Las variables están al principio de `css/estilos.css`.
 
-**Datos guardados:** las claves de `localStorage` y su formato están en `js/nucleo/almacen.js`. Si cambian, hay que convertir los datos que la gente ya tiene.
+**Datos guardados:** las claves de `localStorage` y su formato están en `js/nucleo/almacen.js`. Si cambian, hay que convertir los datos que la gente ya tiene. Un ajuste nuevo se sincroniza solo; si es propio de cada aparato, añádelo a `LOCALES` en `js/nucleo/nube.js`.
+
+**Hoja de Google:** `hoja/codigo.gs` no se publica con la web. Si cambia, hay que pegarlo otra vez en Apps Script e implementar una versión nueva de la misma implementación, para que la dirección siga igual. Nunca subas la dirección ni la clave al repositorio.
 
 ## Publicarla
 

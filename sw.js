@@ -1,7 +1,7 @@
 /* Uso sin conexión. Guarda la web entera como una sola versión: se abre al instante desde la copia
    y nunca mezcla archivos de versiones distintas. js/nucleo/actualizar.js decide cuándo se pasa a la nueva. */
 /* preparado: lo escribe npm run preparar, no lo edites a mano */
-const VERSION='5cb30a30b5',ARCHIVOS=[
+const VERSION='2b14eb0ba9',ARCHIVOS=[
   './',
   'menu/',
   'manifest.json',
@@ -28,6 +28,7 @@ const VERSION='5cb30a30b5',ARCHIVOS=[
   'js/nucleo/almacen.js',
   'js/nucleo/avisos.js',
   'js/nucleo/formato.js',
+  'js/nucleo/nube.js',
   'js/nucleo/progreso.js',
   'js/nucleo/rutina.js',
   'js/nucleo/salud.js',
