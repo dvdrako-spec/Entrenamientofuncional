@@ -7,10 +7,9 @@ Web para entrenar en casa sin material: 10 ejercicios por intervalos, un entrena
 ## Qué hace
 
 - **Entrenador 3D:** 10 ejercicios, 2 variantes sin saltos, calentamiento y estiramientos. Se puede girar, ralentizar y ver los músculos que trabajan.
-- **Temporizador:** pitidos que se mezclan con la música, voz y vibración opcionales, y pantalla de color según la fase.
+- **Temporizador:** pitidos que se mezclan con la música, voz y vibración opcionales, y pantalla entera de color según la fase, que se vacía con el tiempo para verlo de reojo.
 - **Rutina:** cinco ritmos, enfoques por zona y rutina propia.
-- **Progreso:** objetivo semanal, racha, músculos trabajados, peso e historial.
-- **Cuerpo:** IMC, cintura entre altura y calorías, con la explicación de cada número.
+- **Progreso:** dos partes. Entrenos: objetivo semanal, racha, músculos trabajados e historial. Cuerpo: peso, IMC, cintura entre altura y calorías, con la explicación de cada número.
 - **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando y se manda por WhatsApp. El menú viaja dentro del enlace. Incluye lista de la compra.
 - **Comida:** plato del día según el menú, hábitos diarios y necesidades orientativas de calorías y proteína.
 - **Sin conexión:** se puede instalar en el móvil cuando se sirve por HTTPS.
@@ -19,32 +18,45 @@ Los datos se guardan solo en el navegador (`localStorage`). No hay servidor, cue
 
 ## Usarla en local
 
-No hay que compilar ni instalar nada.
+No hay que compilar ni instalar nada. Hace falta abrirla desde un servidor: con doble clic en `index.html` el navegador bloquea los módulos.
 
 ```bash
-npm start   # http://localhost:8080 (necesita Python 3)
-npm test    # pruebas del cuerpo 3D (Node 20 o posterior)
+npm start         # http://localhost:8080 (necesita Python 3)
+npm test          # todas las pruebas (Node 22 o posterior)
+npm run preparar  # antes de subir cualquier cambio: pone al día sw.js y la precarga de index.html
 ```
 
 ## Estructura
 
+Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3D van por separado.
+
 | Ruta | Contenido |
 |---|---|
-| `index.html` | Pantallas y textos |
-| `css/estilos.css` | Estilos, tema claro y oscuro |
-| `js/cuerpo.js` | Personaje (piel, ropa, cabeza, zapatillas), huesos, cinemática inversa y movimientos |
-| `js/app.js` | Ejercicios, temporizador, progreso, datos y escena 3D |
-| `texturas/atleta.jpg` | Colores del personaje, sacados de una lámina de referencia creada con IA (Gemini) |
-| `menu/` | Menú semanal; los platos están al principio de `menu.js` |
+| `index.html`, `css/estilos.css` | Pantallas, textos y estilos, tema claro y oscuro |
+| `js/principal.js` | Arranque |
+| `js/datos/` | Fichas de ejercicios, ritmos, enfoques, hábitos y consejos |
+| `js/nucleo/` | Lógica sin pantalla: `sesion.js` (temporizador), `rutina.js`, `almacen.js` (datos guardados), `salud.js`, `progreso.js`, `avisos.js` (sonido, voz, vibración) y `actualizar.js` (versiones nuevas) |
+| `js/vistas/` | Un archivo por pantalla, más `navegacion.js`, `controles.js` y `entrenador.js` (une la app con el 3D) |
+| `js/3d/` | `escena.js` (luz, suelo y cámara), `cuerpo.js`, `modelo.js` (lee el personaje), `anatomia.js`, `materiales.js`, `cinematica.js`, `curvas.js`, `transiciones.js` y `movimientos/` |
+| `modelos/` y `texturas/` | Personaje: cuerpo, ropa y pelo de [MakeHuman](https://static.makehumancommunity.org/about/license.html) (CC0), adaptados a la lámina de referencia. Se generan con `herramientas/personaje/` |
+| `menu/` | Menú semanal; los platos están en `platos.js` |
 | `sw.js`, `manifest.json` | Instalación y uso sin conexión |
-| `pruebas/` | Mallas cerradas y apoyos firmes en cada movimiento |
+| `pruebas/`, `herramientas/` | Pruebas y preparación de cada versión |
 | `vendor/`, `fuentes/` | three.js y tipografías, con sus licencias |
 
-Para añadir un ejercicio: define su movimiento en `M` (`js/cuerpo.js`) y su ficha en `EX` (`js/app.js`). Al publicar cambios en los archivos de `sw.js`, sube el número de `CACHE`.
+**Añadir un ejercicio:** su movimiento en `js/3d/movimientos/` y su ficha al final de `EJERCICIOS` en `js/datos/ejercicios.js`. Los enfoques por zona se definen en ese mismo archivo.
+
+**Añadir una pantalla:** su `<section>` y su botón en `index.html`, y un archivo en `js/vistas/` que llame a `registrar()`, importado desde `js/principal.js`.
+
+**Color:** amarillo es trabajo y días entrenados, petróleo es cambio de ejercicio y rojo son los músculos. Las variables están al principio de `css/estilos.css`.
+
+**Datos guardados:** las claves de `localStorage` y su formato están en `js/nucleo/almacen.js`. Si cambian, hay que convertir los datos que la gente ya tiene.
 
 ## Publicarla
 
 Es una web estática: sirve cualquier alojamiento, como GitHub Pages o Cloudflare Pages, apuntando a la raíz del repositorio.
+
+Cada versión se guarda entera en el móvil. Al publicar otra, la app la descarga aparte y se recarga sola al abrirla, nunca en mitad de un entreno.
 
 ## Fuentes de los datos de salud
 
@@ -52,4 +64,4 @@ Categorías de IMC y actividad semanal: OMS. Alimentación: AESAN. Gasto en repo
 
 ## Componentes de terceros
 
-[three.js](https://threejs.org) 0.160.0 (MIT), Plus Jakarta Sans, JetBrains Mono y Gabarito (SIL OFL 1.1).
+[three.js](https://threejs.org) 0.160.0 (MIT), Archivo y Gabarito (SIL OFL 1.1).

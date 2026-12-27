@@ -2,55 +2,89 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Entreno de 15 minutos</title>
 <meta name="claude:search" content="Aplicación de entrenamiento en casa por intervalos (HIIT) con 10 ejercicios sin material y un entrenador 3D que enseña cada movimiento y los músculos que trabaja. Incluye enfoques por zona, reparto de músculos trabajados, temporizador con pitidos para usar con música, calentamiento, estiramientos, progreso semanal, registro de peso y explicación del IMC, la cintura y las calorías.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Entreno en casa por intervalos con entrenador 3D, temporizador, progreso e IMC explicado.">
-<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111317" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#FFC61A" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#081D23" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="iconos/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/icono-192.png"><link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="css/estilos.css">
+<!-- precarga: la escribe npm run preparar -->
+<link rel="modulepreload" href="js/datos/comida.js">
+<link rel="modulepreload" href="js/datos/ejercicios.js">
+<link rel="modulepreload" href="js/nucleo/actualizar.js">
+<link rel="modulepreload" href="js/nucleo/almacen.js">
+<link rel="modulepreload" href="js/nucleo/avisos.js">
+<link rel="modulepreload" href="js/nucleo/formato.js">
+<link rel="modulepreload" href="js/nucleo/progreso.js">
+<link rel="modulepreload" href="js/nucleo/rutina.js">
+<link rel="modulepreload" href="js/nucleo/salud.js">
+<link rel="modulepreload" href="js/nucleo/sesion.js">
+<link rel="modulepreload" href="js/vistas/ajustes.js">
+<link rel="modulepreload" href="js/vistas/comida.js">
+<link rel="modulepreload" href="js/vistas/controles.js">
+<link rel="modulepreload" href="js/vistas/cuerpo.js">
+<link rel="modulepreload" href="js/vistas/dom.js">
+<link rel="modulepreload" href="js/vistas/ejercicios.js">
+<link rel="modulepreload" href="js/vistas/entrenador.js">
+<link rel="modulepreload" href="js/vistas/entreno.js">
+<link rel="modulepreload" href="js/vistas/final.js">
+<link rel="modulepreload" href="js/vistas/hoy.js">
+<link rel="modulepreload" href="js/vistas/navegacion.js">
+<link rel="modulepreload" href="js/vistas/progreso.js">
+<link rel="modulepreload" href="vendor/three.module.min.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/anatomia.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/cinematica.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/cuerpo.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/curvas.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/escena.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/materiales.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/modelo.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/movimientos/burpees.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/movimientos/calentar-estirar.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/movimientos/index.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/movimientos/pie.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/movimientos/plancha.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/movimientos/suelo.js" fetchpriority="low">
+<link rel="modulepreload" href="js/3d/transiciones.js" fetchpriority="low">
+<!-- fin precarga -->
+<script type="module" src="js/principal.js"></script>
 </head><body>
 <div id="app" data-v="hoy">
+<div id="nivel" aria-hidden="true"></div>
 <div id="stage" aria-label="Entrenador 3D. Arrastra para girarlo.">
+<b id="cifra" aria-hidden="true"></b>
 <p id="msg">Preparando el entrenador 3D</p>
 <div id="tag"><span id="tn"></span><span id="tm"></span></div>
 <div id="cam"><button id="cg">Girar</button><button id="cl" aria-pressed="false">Lento</button><button id="cm" aria-pressed="true">Músculos</button></div>
 </div>
 
 <section class="v" id="hoy">
-<div class="top">
-  <div>
-    <h1 id="ttl"></h1>
-  </div>
-  <button class="ic sec" data-set aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+<div class="lema">
+<div class="top"><h1 id="ttl"></h1><button class="ic" data-set aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+<p id="desc"></p>
+<button class="pri" id="start">Empezar</button>
 </div>
 
-<p id="desc" class="s"></p>
-<div id="sb"><button class="pri" id="start">Empezar</button></div>
-<div class="card" style="gap:14px">
-  <div>
-    <p class="lbl-sec">Ritmo de intervalos</p>
-    <div id="modes" role="group" aria-label="Ritmo"></div>
-  </div>
-  <div id="cust" style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px" hidden></div>
-  <div style="border-top:1px solid var(--line);padding-top:12px">
-    <p class="lbl-sec">Enfoque de hoy</p>
-    <div id="focus" role="group" aria-label="Enfoque de hoy"></div>
-    <div id="focus-info" style="margin-top:8px"></div>
-  </div>
-</div>
+<div class="blq"><h2 id="hs"></h2><ul class="sem" id="hsem"></ul></div>
 
-<div class="card" id="sw1" style="gap:4px"></div>
-<div class="card" id="hm" hidden><div class="top"><h3 id="hmt"></h3><a class="b sec" id="hma" href="menu/"></a></div><p id="hmp" class="s"></p></div>
+<div class="blq"><h2>Tu sesión</h2>
+<div class="filas">
+<button data-abre="dr"><span>Ritmo<small id="fr"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button data-abre="de"><span>Zona<small id="fe"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div id="sw1"></div></div>
+
+<div class="blq" id="hm" hidden><div class="top"><h2 id="hmt"></h2><a class="b sec" id="hma" href="menu/"></a></div><p id="hmp" class="s"></p></div>
 </section>
 
-<section class="v" id="ejer" hidden><div><h2>Ejercicios</h2><p id="sub" class="s" style="margin-top:4px"></p></div><ol id="list"></ol></section>
+<section class="v" id="ejer" hidden><div><h1>Ejercicios</h1><p id="sub" class="s"></p></div><ol id="list"></ol></section>
 
 <section class="v" id="comida" hidden>
-<div><h2>Comida</h2><p class="s" style="margin-top:4px">Para comer mejor sin pesar comida ni contar calorías.</p></div>
-<div class="card"><div class="top"><h3 id="ch"></h3><a class="b sec" id="ca" href="menu/">Menú</a></div><div id="cp"></div></div>
-<div class="card"><div><h3>Hoy he cumplido</h3><p class="s sm">Marca lo que ya llevas. Con 4 de 5 la mayoría de los días, vas bien.</p></div><div id="hab" role="group" aria-label="Hábitos de hoy"></div><ul id="habw" aria-label="Últimos 7 días"></ul></div>
-<div class="card"><h3>Tu plato</h3><div id="plato"><svg viewBox="0 0 200 200" role="img" aria-label="Plato: la mitad verdura, un cuarto proteína y un cuarto hidratos"><circle cx="100" cy="100" r="98" fill="var(--tile)"/><path d="M100 100V14a86 86 0 0 0 0 172z" fill="#3f9b57"/><path d="M100 100V14a86 86 0 0 1 86 86z" fill="#d9603b"/><path d="M100 100h86a86 86 0 0 1-86 86z" fill="#e3b04b"/><g fill="none" stroke="var(--panel)" stroke-width="5"><path d="M100 14v172M100 100h86"/></g></svg><dl><dt>Mitad: verdura</dt><dd>Ensalada, vainas, calabacín, puré. Cruda o cocinada.</dd><dt>Un cuarto: proteína</dt><dd>Pollo, pescado, huevos o legumbre. Como la palma de tu mano.</dd><dt>Un cuarto: hidratos</dt><dd>Patata, arroz, pasta o pan. Como tu puño cerrado.</dd></dl></div></div>
-<div class="card" id="cn"><h3>Tus necesidades al día</h3>
-<div class="f2"><label>Edad<input id="edad" inputmode="numeric" autocomplete="off"></label><label>Sexo<select id="sexo"><option value="">Elige</option><option value="h">Hombre</option><option value="m">Mujer</option></select></label><label>Objetivo<select id="obj"><option value="perder">Perder grasa</option><option value="mantener">Mantenerme</option><option value="ganar">Ganar músculo</option></select></label><label>Tu día a día<select id="activ"><option value="1.35">Casi siempre sentado</option><option value="1.5">De pie o andando a ratos</option><option value="1.7">Trabajo físico</option></select></label></div>
+<div><h1>Comida</h1><p class="s">Para comer mejor sin pesar comida ni contar calorías.</p></div>
+<div class="blq"><div class="top"><h2 id="ch"></h2><a class="b sec" id="ca" href="menu/">Menú</a></div><div id="cp"></div></div>
+<div class="blq"><div><h2>Hoy he cumplido</h2><p class="s sm">Marca lo que ya llevas. Con 4 de 5 la mayoría de los días, vas bien.</p></div><div id="hab" role="group" aria-label="Hábitos de hoy"></div><ul id="habw" aria-label="Últimos 7 días"></ul></div>
+<div class="blq"><h2>Tu plato</h2><div id="plato"><svg viewBox="0 0 200 200" role="img" aria-label="Plato: la mitad verdura, un cuarto proteína y un cuarto hidratos"><circle cx="100" cy="100" r="98" fill="var(--tile)"/><path d="M100 100V14a86 86 0 0 0 0 172z" fill="#3f9b57"/><path d="M100 100V14a86 86 0 0 1 86 86z" fill="#d9603b"/><path d="M100 100h86a86 86 0 0 1-86 86z" fill="#e3b04b"/><g fill="none" stroke="var(--panel)" stroke-width="5"><path d="M100 14v172M100 100h86"/></g></svg><dl><dt>Mitad: verdura</dt><dd>Ensalada, vainas, calabacín, puré. Cruda o cocinada.</dd><dt>Un cuarto: proteína</dt><dd>Pollo, pescado, huevos o legumbre. Como la palma de tu mano.</dd><dt>Un cuarto: hidratos</dt><dd>Patata, arroz, pasta o pan. Como tu puño cerrado.</dd></dl></div></div>
+<div class="blq" id="cn"><h2>Tus necesidades al día</h2>
+<div class="f2"><label>Edad<input id="edad" inputmode="numeric" autocomplete="off"></label><label>Sexo<select id="sexo"><option value="">Elige</option><option value="h">Hombre</option><option value="m">Mujer</option></select></label><label>Objetivo<select id="obj"><option value="perder">Perder grasa</option><option value="mantener">Mantenerme</option><option value="ganar">Ganar músculo</option></select></label><label>Tu día a día<select id="activ"><option value="1.35">Sentado</option><option value="1.5">De pie a ratos</option><option value="1.7">Trabajo físico</option></select></label></div>
 <div id="nec" aria-live="polite"></div></div>
 <details><summary>De dónde salen estos números</summary><div><p>Primero se estima lo que gasta tu cuerpo en reposo con la fórmula de Mifflin-St Jeor, que usa peso, altura, edad y sexo. Después se multiplica por tu actividad.</p><p class="eq n" id="neq"></p><p>Para perder grasa se resta un 15 %, y nunca se baja de lo que gastas en reposo. Recortar más suele traer hambre, cansancio y pérdida de músculo.</p><p>La proteína va de 1,2 a 1,6 g por kilo, el margen que ayuda a conservar músculo mientras pierdes peso. Con un IMC mayor de 30 se calcula sobre el peso que tendrías con IMC 30.</p><p class="s sm">Es una estimación: puede fallar un 10 % o más. Lo que manda es cómo evoluciona tu peso en 3 o 4 semanas.</p></div></details>
 <details open><summary>Los cambios que más se notan</summary><div><ul class="li"><li><b>Bebe agua.</b> Refrescos, zumos y alcohol suman mucho y no quitan el hambre.</li><li><b>Verdura en la comida y en la cena,</b> y empieza por ella.</li><li><b>Proteína en cada comida.</b> Sacia más y protege el músculo.</li><li><b>Plancha, horno o airfryer</b> en lugar de freír. El aceite, medido con una cuchara.</li><li><b>Un capricho a la semana, elegido.</b> Hamburguesa o pizza caben sin culpa.</li><li><b>Duerme 7 horas o más.</b> Con poco sueño aumenta el hambre.</li></ul></div></details>
@@ -60,25 +94,27 @@
 </section>
 
 <section class="v" id="prog" hidden>
-<h2>Progreso</h2>
-<div class="card"><div class="top"><h3 id="gt"></h3><div class="top" style="gap:2px"><button class="ic sec" id="gm" aria-label="Bajar objetivo semanal">−</button><button class="ic sec" id="gp" aria-label="Subir objetivo semanal">+</button></div></div><ul id="week"></ul><p class="s sm" id="streak"></p></div>
-<div class="card">
-  <div><h3>Músculos trabajados</h3><p class="s sm" id="mheat-sub"></p></div>
+<h1>Progreso</h1>
+<div class="seg" role="group" aria-label="Qué ver"><button data-ir="prog" aria-pressed="true">Entrenos</button><button data-ir="cuerpo" aria-pressed="false">Cuerpo</button></div>
+<div class="blq"><div class="top"><h2 id="gt"></h2><div class="top" style="gap:2px"><button class="ic sec" id="gm" aria-label="Bajar objetivo semanal">−</button><button class="ic sec" id="gp" aria-label="Subir objetivo semanal">+</button></div></div><ul class="sem" id="week"></ul><p class="s sm" id="streak"></p></div>
+<div class="blq">
+  <div><h2>Músculos trabajados</h2><p class="s sm" id="mheat-sub"></p></div>
   <div id="mheat"></div>
 </div>
-<div class="card"><h3>En total</h3><dl class="fig3"><div><dt class="big n" id="p1"></dt><dd>entrenos</dd></div><div><dt class="big n" id="p2"></dt><dd>minutos</dd></div><div><dt class="big n" id="p3"></dt><dd>ejercicios</dd></div></dl></div>
-<div class="card"><h3>Peso</h3><svg id="chart" role="img" aria-label="Evolución del peso"></svg><p id="wt" class="s"></p><div class="ac"><button class="sec" id="ws">Guardar el peso de hoy</button><button class="sec" id="wd" hidden>Borrar el último</button></div></div>
-<div class="card"><h3>Últimos entrenos</h3><ul id="hist"></ul><button class="sec" id="clr" hidden>Borrar historial</button></div>
+<div class="blq"><h2>En total</h2><dl class="fig3"><div><dt class="big n" id="p1"></dt><dd>entrenos</dd></div><div><dt class="big n" id="p2"></dt><dd>minutos</dd></div><div><dt class="big n" id="p3"></dt><dd>ejercicios</dd></div></dl></div>
+<div class="blq"><h2>Últimos entrenos</h2><ul id="hist"></ul><button class="sec" id="clr" hidden>Borrar historial</button></div>
 </section>
 
 <section class="v" id="cuerpo" hidden>
-<div><h2>Tu cuerpo en números</h2><p class="s" style="margin-top:4px">Se guarda solo en este dispositivo. La cintura es opcional.</p></div>
-<form class="card" id="me"><label>Altura (cm)<input id="alt" inputmode="decimal" autocomplete="off"></label><label>Peso (kg)<input id="peso" inputmode="decimal" autocomplete="off"></label><label>Cintura (cm)<input id="cin" inputmode="decimal" autocomplete="off" placeholder="cm"></label></form>
-<div class="card" id="noimc"><h3>Escribe tu altura y tu peso</h3><p class="s">Verás tu IMC, tus calorías por sesión y qué significa cada número.</p></div>
-<div class="card" id="c1"><div class="top" style="align-items:end"><h3>Índice de masa corporal (IMC)</h3><p class="big n" id="imc"></p></div><div id="scale" aria-hidden="true"></div><p id="icat"></p><p id="irng" class="s"></p></div>
-<div class="card" id="c3"><div class="top" style="align-items:end"><h3>Cintura entre altura</h3><p class="big n" id="ica"></p></div><p id="ictx"></p></div>
-<div class="card" id="c2"><div class="top" style="align-items:end"><h3>Calorías de tu sesión</h3><p class="big n" id="kc"></p></div><p class="s" id="kctx"></p></div>
-<details open><summary>Qué es el IMC y cómo leerlo</summary><div>
+<h1>Progreso</h1>
+<div class="seg" role="group" aria-label="Qué ver"><button data-ir="prog" aria-pressed="false">Entrenos</button><button data-ir="cuerpo" aria-pressed="true">Cuerpo</button></div>
+<div class="blq"><h2>Tus medidas</h2><form id="me"><label>Altura (cm)<input id="alt" inputmode="decimal" autocomplete="off"></label><label>Peso (kg)<input id="peso" inputmode="decimal" autocomplete="off"></label><label>Cintura (cm)<input id="cin" inputmode="decimal" autocomplete="off" ></label></form><p class="s sm">Se guardan solo en este dispositivo. La cintura es opcional.</p></div>
+<div class="blq" id="noimc"><h2>Escribe tu altura y tu peso</h2><p class="s">Verás tu IMC, tus calorías por sesión y qué significa cada número.</p></div>
+<div class="blq" id="c1"><div class="top"><h2>Índice de masa corporal (IMC)</h2><p class="big n" id="imc"></p></div><div id="scale" aria-hidden="true"></div><p id="icat"></p><p id="irng" class="s"></p></div>
+<div class="blq" id="c3"><div class="top"><h2>Cintura entre altura</h2><p class="big n" id="ica"></p></div><p id="ictx"></p></div>
+<div class="blq" id="c2"><div class="top"><h2>Calorías de tu sesión</h2><p class="big n" id="kc"></p></div><p class="s" id="kctx"></p></div>
+<div class="blq"><h2>Evolución del peso</h2><svg id="chart" role="img" aria-label="Evolución del peso"></svg><p id="wt" class="s"></p><div class="ac"><button class="sec" id="ws">Guardar el peso de hoy</button><button class="sec" id="wd" hidden>Borrar el último</button></div></div>
+<details><summary>Qué es el IMC y cómo leerlo</summary><div>
 <p>Compara tu peso con tu altura. Es una forma rápida de estimar si el peso puede estar afectando a la salud, no una medida de la grasa.</p>
 <p class="eq n" id="ieq"></p>
 <table><tbody id="itab"></tbody></table>
@@ -108,22 +144,25 @@
 
 <section id="train" hidden>
 <div id="bar" aria-hidden="true"></div>
-<div id="mid"><div><p id="phase"></p><p id="name"></p></div><p class="n" id="time" role="timer"></p></div>
-<p id="cue"></p>
-<div id="row"><button id="easy" aria-pressed="false">Ver versión fácil</button><span id="after" style="font-weight:600;text-align:right;font-size:14.5px"></span></div>
+<div id="quien"><p id="phase"></p><p id="name"></p></div>
+<div id="mid"><p id="time" role="timer"></p><p id="after"></p></div>
+<div id="row"><p id="cue"></p><button id="easy" aria-pressed="false">Versión fácil</button></div>
 <div id="ctl"><button id="prev" aria-label="Ejercicio anterior"><svg class="i" viewBox="0 0 24 24"><path d="M6 5v14M18 5v14L9 12z"/></svg></button><button id="go">Pausa</button><button id="next" aria-label="Ejercicio siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M18 5v14M6 5v14l9-7z"/></svg></button></div>
 </section>
 
 <section class="v" id="done" hidden>
-<div><h1 id="dt"></h1><p class="huge n" id="d1"></p><p class="s">de ejercicio, contando los cambios</p></div>
-<dl class="fig3" style="grid-template-columns:1fr 1fr"><div><dt class="big n" id="d2"></dt><dd>ejercicios terminados</dd></div><div><dt class="big n" id="d3"></dt><dd id="d3l"></dd></div></dl>
-<div class="card" id="rc"><h3>¿Cómo ha ido?</h3><div id="rpe"><button class="sec" data-k="1" aria-pressed="false">Fácil</button><button class="sec" data-k="2" aria-pressed="false">Bien</button><button class="sec" data-k="3" aria-pressed="false">Muy duro</button></div><p id="adv" class="s" aria-live="polite"></p></div>
+<div class="lema"><h1 id="dt"></h1><p class="huge n" id="d1"></p><p>de ejercicio, contando los cambios</p>
+<dl class="fig3"><div><dt class="big n" id="d2"></dt><dd>ejercicios terminados</dd></div><div><dt class="big n" id="d3"></dt><dd id="d3l"></dd></div></dl></div>
+<div class="blq" id="rc"><h2>¿Cómo ha ido?</h2><div class="seg" id="rpe"><button data-k="1" aria-pressed="false">Fácil</button><button data-k="2" aria-pressed="false">Bien</button><button data-k="3" aria-pressed="false">Muy duro</button></div><p id="adv" aria-live="polite"></p><button class="sec" id="apl" hidden></button></div>
+<div class="blq" id="dsem"><h2 id="dst"></h2><ul class="sem" id="dsl"></ul></div>
 <button class="pri" id="home2">Volver al inicio</button>
 </section>
 </div>
-<nav aria-label="Secciones"><button data-v="hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Entreno</button><button data-v="ejer"><svg class="i" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Ejercicios</button><button data-v="comida"><svg class="i" viewBox="0 0 24 24"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 3v18M18 21V3c-3 2-4 6-3.500 10H18"/></svg>Comida</button><button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progreso</button><button data-v="cuerpo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.2"/><path d="M5 21c0-6 3-9 7-9s7 3 7 9"/></svg>Cuerpo</button></nav>
-<div id="hudsrc" hidden><div id="hud"><button class="ic" id="quit" aria-label="Terminar entreno"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="n" id="left"></span><button class="ic" id="mute"></button></div></div>
+<nav aria-label="Secciones"><button data-v="hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Entreno</button><button data-v="ejer"><svg class="i" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Ejercicios</button><button data-v="comida"><svg class="i" viewBox="0 0 24 24"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 3v18M18 21V3c-3 2-4 6-3.500 10H18"/></svg>Comida</button><button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progreso</button></nav>
+<div id="hud" hidden><button class="ic" id="quit" aria-label="Terminar entreno"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="n" id="left"></span><button class="ic" id="mute"></button></div>
 
+<dialog id="dr" aria-labelledby="drt"><div class="in"><div class="top"><h2 id="drt">Ritmo</h2><button class="ic sec" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ops" id="modes"></div><div id="cust" hidden></div></div></dialog>
+<dialog id="de" aria-labelledby="det"><div class="in"><div class="top"><h2 id="det">Zona</h2><button class="ic sec" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ops" id="focus"></div><button class="sec" id="aejer">Elegir ejercicio a ejercicio</button></div></dialog>
 <dialog id="set" aria-labelledby="sh"><div class="in">
 <div class="top"><h2 id="sh">Ajustes</h2><button class="ic sec" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
 <div><h3>Música</h3><p class="s sm" style="margin:4px 0 10px">Pon la canción en Spotify, vuelve aquí y empieza. Los pitidos piden al móvil sonar por encima.</p><a class="b sec" id="spo" href="https://open.spotify.com" target="_blank" rel="noopener">Abrir Spotify</a></div>
@@ -134,6 +173,4 @@
 </div></dialog>
 <dialog id="ask" aria-labelledby="qt"><div class="in" style="gap:10px"><h2 id="qt">¿Terminar el entreno?</h2><p id="qs"></p><button class="pri" id="qk">Seguir entrenando</button><button class="sec" id="qf">Terminar y ver resumen</button></div></dialog>
 
-<script src="js/cuerpo.js"></script>
-<script src="js/app.js"></script>
 </body></html>
