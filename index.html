@@ -39,9 +39,25 @@
 </div>
 
 <div class="card" id="sw1" style="gap:4px"></div>
+<div class="card" id="hm" hidden><div class="top"><h3 id="hmt"></h3><a class="b sec" id="hma" href="menu/"></a></div><p id="hmp" class="s"></p></div>
 </section>
 
 <section class="v" id="ejer" hidden><div><h2>Ejercicios</h2><p id="sub" class="s" style="margin-top:4px"></p></div><ol id="list"></ol></section>
+
+<section class="v" id="comida" hidden>
+<div><h2>Comida</h2><p class="s" style="margin-top:4px">Para comer mejor sin pesar comida ni contar calorías.</p></div>
+<div class="card"><div class="top"><h3 id="ch"></h3><a class="b sec" id="ca" href="menu/">Menú</a></div><div id="cp"></div></div>
+<div class="card"><div><h3>Hoy he cumplido</h3><p class="s sm">Marca lo que ya llevas. Con 4 de 5 la mayoría de los días, vas bien.</p></div><div id="hab" role="group" aria-label="Hábitos de hoy"></div><ul id="habw" aria-label="Últimos 7 días"></ul></div>
+<div class="card"><h3>Tu plato</h3><div id="plato"><svg viewBox="0 0 200 200" role="img" aria-label="Plato: la mitad verdura, un cuarto proteína y un cuarto hidratos"><circle cx="100" cy="100" r="98" fill="var(--tile)"/><path d="M100 100V14a86 86 0 0 0 0 172z" fill="#3f9b57"/><path d="M100 100V14a86 86 0 0 1 86 86z" fill="#d9603b"/><path d="M100 100h86a86 86 0 0 1-86 86z" fill="#e3b04b"/><g fill="none" stroke="var(--panel)" stroke-width="5"><path d="M100 14v172M100 100h86"/></g></svg><dl><dt>Mitad: verdura</dt><dd>Ensalada, vainas, calabacín, puré. Cruda o cocinada.</dd><dt>Un cuarto: proteína</dt><dd>Pollo, pescado, huevos o legumbre. Como la palma de tu mano.</dd><dt>Un cuarto: hidratos</dt><dd>Patata, arroz, pasta o pan. Como tu puño cerrado.</dd></dl></div></div>
+<div class="card" id="cn"><h3>Tus necesidades al día</h3>
+<div class="f2"><label>Edad<input id="edad" inputmode="numeric" autocomplete="off"></label><label>Sexo<select id="sexo"><option value="">Elige</option><option value="h">Hombre</option><option value="m">Mujer</option></select></label><label>Objetivo<select id="obj"><option value="perder">Perder grasa</option><option value="mantener">Mantenerme</option><option value="ganar">Ganar músculo</option></select></label><label>Tu día a día<select id="activ"><option value="1.35">Casi siempre sentado</option><option value="1.5">De pie o andando a ratos</option><option value="1.7">Trabajo físico</option></select></label></div>
+<div id="nec" aria-live="polite"></div></div>
+<details><summary>De dónde salen estos números</summary><div><p>Primero se estima lo que gasta tu cuerpo en reposo con la fórmula de Mifflin-St Jeor, que usa peso, altura, edad y sexo. Después se multiplica por tu actividad.</p><p class="eq n" id="neq"></p><p>Para perder grasa se resta un 15 %, y nunca se baja de lo que gastas en reposo. Recortar más suele traer hambre, cansancio y pérdida de músculo.</p><p>La proteína va de 1,2 a 1,6 g por kilo, el margen que ayuda a conservar músculo mientras pierdes peso. Con un IMC mayor de 30 se calcula sobre el peso que tendrías con IMC 30.</p><p class="s sm">Es una estimación: puede fallar un 10 % o más. Lo que manda es cómo evoluciona tu peso en 3 o 4 semanas.</p></div></details>
+<details open><summary>Los cambios que más se notan</summary><div><ul class="li"><li><b>Bebe agua.</b> Refrescos, zumos y alcohol suman mucho y no quitan el hambre.</li><li><b>Verdura en la comida y en la cena,</b> y empieza por ella.</li><li><b>Proteína en cada comida.</b> Sacia más y protege el músculo.</li><li><b>Plancha, horno o airfryer</b> en lugar de freír. El aceite, medido con una cuchara.</li><li><b>Un capricho a la semana, elegido.</b> Hamburguesa o pizza caben sin culpa.</li><li><b>Duerme 7 horas o más.</b> Con poco sueño aumenta el hambre.</li></ul></div></details>
+<details><summary>Desayunos y meriendas</summary><div><ul class="li"><li>Yogur natural con fruta y un puñado de nueces.</li><li>Tostada integral con tomate y pavo, atún o huevo.</li><li>Avena con leche y plátano.</li><li>Queso fresco con fruta.</li><li>Hummus con zanahoria.</li></ul><p class="s sm">Si no tienes hambre al levantarte, no hace falta forzar el desayuno. Evita lo que te dé alergia.</p></div></details>
+<details><summary>Antes y después de entrenar</summary><div><p>Para 15 minutos no necesitas comer nada especial. Si llevas muchas horas sin comer, toma una fruta media hora antes. Espera unas 2 horas tras una comida abundante.</p><p>Después, basta con tu siguiente comida normal, con proteína, y agua. No hacen falta batidos.</p></div></details>
+<p class="s sm">Orientativo, para adultos sanos. Si tienes diabetes, problemas de riñón u otra enfermedad, tomas medicación, estás embarazada o dando el pecho, o la comida te genera ansiedad, consulta antes con tu médico o un dietista-nutricionista. Raciones de fruta y verdura: AESAN.</p>
+</section>
 
 <section class="v" id="prog" hidden>
 <h2>Progreso</h2>
@@ -105,7 +121,7 @@
 <button class="pri" id="home2">Volver al inicio</button>
 </section>
 </div>
-<nav aria-label="Secciones"><button data-v="hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Entreno</button><button data-v="ejer"><svg class="i" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Ejercicios</button><button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progreso</button><button data-v="cuerpo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.2"/><path d="M5 21c0-6 3-9 7-9s7 3 7 9"/></svg>Cuerpo</button></nav>
+<nav aria-label="Secciones"><button data-v="hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Entreno</button><button data-v="ejer"><svg class="i" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Ejercicios</button><button data-v="comida"><svg class="i" viewBox="0 0 24 24"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 3v18M18 21V3c-3 2-4 6-3.500 10H18"/></svg>Comida</button><button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progreso</button><button data-v="cuerpo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.2"/><path d="M5 21c0-6 3-9 7-9s7 3 7 9"/></svg>Cuerpo</button></nav>
 <div id="hudsrc" hidden><div id="hud"><button class="ic" id="quit" aria-label="Terminar entreno"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="n" id="left"></span><button class="ic" id="mute"></button></div></div>
 
 <dialog id="set" aria-labelledby="sh"><div class="in">

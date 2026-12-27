@@ -19,3 +19,5 @@ for(const[n,m]of Object.entries(B.M))test(`${n}: apoyos firmes y nada bajo el su
     assert.ok(B.info.err<.03,`apoyo a ${(B.info.err*100).toFixed(1)} cm en ${i/120}`);assert.ok(B.info.low>-.02,`articulación a ${B.info.low.toFixed(3)} m`)}
 });
 test('cada ejercicio de la app tiene su movimiento',()=>{for(const[,v]of leer('js/app.js').matchAll(/v:'(\w+)',m:\[/g))assert.ok(B.M[v],v)});
+test('cada plato del menú tiene su consejo en la app',()=>{const app=leer('js/app.js').match(/const TIP=\{(.*?)\};\n/s)[1];
+  for(const[,c]of leer('menu/menu.js').matchAll(/(?:^|,)([a-z]{2}):\['/gm))assert.match(app,new RegExp('(^|,)'+c+":'"),c)});

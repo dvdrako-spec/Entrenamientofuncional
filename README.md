@@ -11,6 +11,8 @@ Web para entrenar en casa sin material: 10 ejercicios por intervalos, un entrena
 - **Rutina:** cinco ritmos, enfoques por zona y rutina propia.
 - **Progreso:** objetivo semanal, racha, músculos trabajados, peso e historial.
 - **Cuerpo:** IMC, cintura entre altura y calorías, con la explicación de cada número.
+- **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando y se manda por WhatsApp. El menú viaja dentro del enlace. Incluye lista de la compra.
+- **Comida:** plato del día según el menú, hábitos diarios y necesidades orientativas de calorías y proteína.
 - **Sin conexión:** se puede instalar en el móvil cuando se sirve por HTTPS.
 
 Los datos se guardan solo en el navegador (`localStorage`). No hay servidor, cuentas ni analítica. En Ajustes se pueden copiar y restaurar.
@@ -33,6 +35,7 @@ npm test    # pruebas del cuerpo 3D (Node 20 o posterior)
 | `js/cuerpo.js` | Personaje (piel, ropa, cabeza, zapatillas), huesos, cinemática inversa y movimientos |
 | `js/app.js` | Ejercicios, temporizador, progreso, datos y escena 3D |
 | `texturas/atleta.jpg` | Colores del personaje, sacados de una lámina de referencia creada con IA (Gemini) |
+| `menu/` | Menú semanal; los platos están al principio de `menu.js` |
 | `sw.js`, `manifest.json` | Instalación y uso sin conexión |
 | `pruebas/` | Mallas cerradas y apoyos firmes en cada movimiento |
 | `vendor/`, `fuentes/` | three.js y tipografías, con sus licencias |
@@ -45,8 +48,8 @@ Es una web estática: sirve cualquier alojamiento, como GitHub Pages o Cloudflar
 
 ## Fuentes de los datos de salud
 
-Categorías de IMC y actividad semanal: OMS. Cintura entre altura: NICE. Valores MET: Compendium of Physical Activities (2011). Son orientativos y no sustituyen a un profesional sanitario.
+Categorías de IMC y actividad semanal: OMS. Alimentación: AESAN. Gasto en reposo: Mifflin-St Jeor. Proteína: 1,2 a 1,6 g/kg (Leidy et al., 2015). Cintura entre altura: NICE. Valores MET: Compendium of Physical Activities (2011). Son orientativos y no sustituyen a un profesional sanitario.
 
 ## Componentes de terceros
 
-[three.js](https://threejs.org) 0.160.0 (MIT), Plus Jakarta Sans y JetBrains Mono (SIL OFL 1.1).
+[three.js](https://threejs.org) 0.160.0 (MIT), Plus Jakarta Sans, JetBrains Mono y Gabarito (SIL OFL 1.1).

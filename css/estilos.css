@@ -118,3 +118,17 @@ dialog::backdrop{background:rgba(15,23,42,.6);backdrop-filter:blur(4px)}@media(m
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tile);border-radius:12px;padding:4px;margin-top:8px}
 .seg button{min-height:42px;padding:4px;border-radius:9px}.seg button[aria-pressed=true]{background:var(--act);color:var(--onact)}
 #rpe button{padding:6px 4px;font-size:15px;white-space:nowrap}
+nav{grid-template-columns:repeat(5,1fr)}
+@media(max-width:899px){nav{gap:2px;padding:4px}nav button{padding:4px 0}}
+@media(min-width:900px){nav button{font-size:14px;padding:4px 6px;gap:6px}}
+[data-v=comida] #stage{display:none}
+.li{display:grid;gap:9px}.li li{padding-left:18px;position:relative}.li li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--act)}
+#cp{display:grid;gap:12px}#cp b{display:block}#cp p+p{color:var(--soft);font-size:15px}
+#hab{display:grid;gap:8px}#hab button{justify-content:flex-start;text-align:left;background:var(--tile);width:100%;gap:12px}#hab button::before{content:"";width:22px;height:22px;border-radius:7px;border:2px solid var(--soft);flex:none}
+#hab button[aria-pressed=true]{background:var(--work);color:#042F2E}#hab button[aria-pressed=true]::before{border-color:#042F2E;background:#042F2E;box-shadow:inset 0 0 0 4px var(--work)}
+#habw{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px;color:var(--soft)}#habw i{display:flex;align-items:flex-end;height:44px;background:var(--tile);border-radius:8px;overflow:hidden;margin-bottom:4px}#habw i b{width:100%;background:#1fa774}
+#plato{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}#plato dt{font-weight:700}#plato dd{color:var(--soft);font-size:15px;margin-bottom:8px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f2 label{font-weight:600;font-size:14.5px}
+select{display:block;width:100%;min-height:48px;margin-top:5px;padding:8px 10px;font:600 16px "Plus Jakarta Sans Variable",system-ui,sans-serif;color:inherit;background:var(--tile);border:1.5px solid transparent;border-radius:11px}
+#nec dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}#nec .big{font-size:26px}#nec dd{color:var(--soft);font-size:14.5px;margin-top:4px}#nec p+p{margin-top:8px}
+@media(min-width:900px) and (max-width:1249px){nav button .i{display:none}}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Menú de la semana</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Elige el menú de la semana en menos de 30 segundos y mándalo por WhatsApp.">
+<meta name="theme-color" content="#2f5fd0">
+<link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-192.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="menu.css">
+</head><body>
+<header>
+  <div class="paper"><button id="antes" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div><h1>Menú de la semana</h1><p id="fecha"></p></div>
+  <button id="luego" aria-label="Semana siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</header>
+<main>
+  <div id="tabs" role="group" aria-label="Vista"><button data-v="menu" aria-pressed="true">Menú</button><button data-v="compra" aria-pressed="false">Lista de la compra</button></div>
+  <section id="menu"><p id="aviso" aria-live="polite"></p><div class="cab" aria-hidden="true"><span></span><span>Comida</span><span>Cena</span></div><ol id="dias"></ol></section>
+  <section id="compra" hidden><p class="s">Lo que lleva el menú de esta semana. Marca lo que ya tengáis en casa.</p><div id="lista"></div></section>
+</main>
+<footer><button id="otra">Otra propuesta</button><a id="enviar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><span>Enviar por WhatsApp</span></a></footer>
+<div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
+<dialog id="hoja" aria-labelledby="ht"><div class="top"><h2 id="ht"></h2><button id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="ops"></div><form id="propio"><label for="txt">Otro plato</label><div><input id="txt" maxlength="40" autocomplete="off" placeholder="Escríbelo aquí"><button>Poner</button></div></form></dialog>
+<script src="menu.js"></script>
+</body></html>
