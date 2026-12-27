@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Entreno de 15 minutos</title>
+<meta name="claude:search" content="Aplicación de entrenamiento en casa por intervalos (HIIT) con 10 ejercicios sin material y un entrenador 3D que enseña cada movimiento y los músculos que trabaja. Incluye enfoques por zona, reparto de músculos trabajados, temporizador con pitidos para usar con música, calentamiento, estiramientos, progreso semanal, registro de peso y explicación del IMC, la cintura y las calorías.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Entreno en casa por intervalos con entrenador 3D, temporizador, progreso e IMC explicado.">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111317" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/icono-192.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/estilos.css">
+</head><body>
+<div id="app" data-v="hoy">
+<div id="stage" aria-label="Entrenador 3D. Arrastra para girarlo.">
+<p id="msg">Preparando el entrenador 3D</p>
+<div id="tag"><span id="tn"></span><span id="tm"></span></div>
+<div id="cam"><button id="cg">Girar</button><button id="cl" aria-pressed="false">Lento</button><button id="cm" aria-pressed="true">Músculos</button></div>
+</div>
+
+<section class="v" id="hoy">
+<div class="top">
+  <div>
+    <h1 id="ttl"></h1>
+  </div>
+  <button class="ic sec" data-set aria-label="Ajustes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+</div>
+
+<p id="desc" class="s"></p>
+<div id="sb"><button class="pri" id="start">Empezar</button></div>
+<div class="card" style="gap:14px">
+  <div>
+    <p class="lbl-sec">Ritmo de intervalos</p>
+    <div id="modes" role="group" aria-label="Ritmo"></div>
+  </div>
+  <div id="cust" style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px" hidden></div>
+  <div style="border-top:1px solid var(--line);padding-top:12px">
+    <p class="lbl-sec">Enfoque de hoy</p>
+    <div id="focus" role="group" aria-label="Enfoque de hoy"></div>
+    <div id="focus-info" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<div class="card" id="sw1" style="gap:4px"></div>
+</section>
+
+<section class="v" id="ejer" hidden><div><h2>Ejercicios</h2><p id="sub" class="s" style="margin-top:4px"></p></div><ol id="list"></ol></section>
+
+<section class="v" id="prog" hidden>
+<h2>Progreso</h2>
+<div class="card"><div class="top"><h3 id="gt"></h3><div class="top" style="gap:2px"><button class="ic sec" id="gm" aria-label="Bajar objetivo semanal">−</button><button class="ic sec" id="gp" aria-label="Subir objetivo semanal">+</button></div></div><ul id="week"></ul><p class="s sm" id="streak"></p></div>
+<div class="card">
+  <div><h3>Músculos trabajados</h3><p class="s sm" id="mheat-sub"></p></div>
+  <div id="mheat"></div>
+</div>
+<div class="card"><h3>En total</h3><dl class="fig3"><div><dt class="big n" id="p1"></dt><dd>entrenos</dd></div><div><dt class="big n" id="p2"></dt><dd>minutos</dd></div><div><dt class="big n" id="p3"></dt><dd>ejercicios</dd></div></dl></div>
+<div class="card"><h3>Peso</h3><svg id="chart" role="img" aria-label="Evolución del peso"></svg><p id="wt" class="s"></p><div class="ac"><button class="sec" id="ws">Guardar el peso de hoy</button><button class="sec" id="wd" hidden>Borrar el último</button></div></div>
+<div class="card"><h3>Últimos entrenos</h3><ul id="hist"></ul><button class="sec" id="clr" hidden>Borrar historial</button></div>
+</section>
+
+<section class="v" id="cuerpo" hidden>
+<div><h2>Tu cuerpo en números</h2><p class="s" style="margin-top:4px">Se guarda solo en este dispositivo. La cintura es opcional.</p></div>
+<form class="card" id="me"><label>Altura (cm)<input id="alt" inputmode="decimal" autocomplete="off"></label><label>Peso (kg)<input id="peso" inputmode="decimal" autocomplete="off"></label><label>Cintura (cm)<input id="cin" inputmode="decimal" autocomplete="off" placeholder="cm"></label></form>
+<div class="card" id="noimc"><h3>Escribe tu altura y tu peso</h3><p class="s">Verás tu IMC, tus calorías por sesión y qué significa cada número.</p></div>
+<div class="card" id="c1"><div class="top" style="align-items:end"><h3>Índice de masa corporal (IMC)</h3><p class="big n" id="imc"></p></div><div id="scale" aria-hidden="true"></div><p id="icat"></p><p id="irng" class="s"></p></div>
+<div class="card" id="c3"><div class="top" style="align-items:end"><h3>Cintura entre altura</h3><p class="big n" id="ica"></p></div><p id="ictx"></p></div>
+<div class="card" id="c2"><div class="top" style="align-items:end"><h3>Calorías de tu sesión</h3><p class="big n" id="kc"></p></div><p class="s" id="kctx"></p></div>
+<details open><summary>Qué es el IMC y cómo leerlo</summary><div>
+<p>Compara tu peso con tu altura. Es una forma rápida de estimar si el peso puede estar afectando a la salud, no una medida de la grasa.</p>
+<p class="eq n" id="ieq"></p>
+<table><tbody id="itab"></tbody></table>
+<p class="s sm">Clasificación de la OMS para adultos. No sirve para menores de 18 años ni en el embarazo.</p>
+<h3>Lo que el IMC no te dice</h3>
+<p>No distingue músculo de grasa: una persona musculosa puede salir en «sobrepeso» sin tener grasa de más. Tampoco dice dónde está la grasa, y la de la barriga es la que más importa. Por eso ayuda medir también la cintura.</p>
+<p>Es una referencia, no un diagnóstico. Si te preocupa el resultado, tu médico puede valorarlo junto con la tensión, la analítica y tus antecedentes.</p></div></details>
+<details><summary>Por qué medir la cintura</summary><div>
+<p>Dividir la cintura entre la altura indica cuánta grasa se acumula en la barriga. La regla fácil: que la cintura mida menos de la mitad que tu altura.</p>
+<table><tbody><tr><td>Sin riesgo añadido</td><td class="n">0,40 a 0,49</td></tr><tr><td>Riesgo aumentado</td><td class="n">0,50 a 0,59</td></tr><tr><td>Riesgo alto</td><td class="n">0,60 o más</td></tr></tbody></table>
+<p>Mide a mitad de camino entre la última costilla y el hueso de la cadera, de pie, después de soltar el aire y sin apretar la cinta.</p>
+<p class="s sm">Rangos de NICE (Reino Unido) para adultos con un IMC menor de 35.</p></div></details>
+<details><summary>Cómo se calculan las calorías</summary><div>
+<p>Se usa el MET, que mide el esfuerzo: 1 MET es lo que gastas en reposo, más o menos 1 kcal por kilo y hora. Este tipo de ejercicio va de 3,8 MET a ritmo moderado a 8 MET a ritmo intenso.</p>
+<p class="eq n" id="keq"></p>
+<p>Por eso ves un margen y no un número exacto: depende de tu ritmo, tu forma física y las pausas. Calentar y estirar cuentan como 2,5 MET.</p>
+<p class="s sm">Valores del Compendium of Physical Activities (2011).</p></div></details>
+<details><summary>Cuánto ejercicio conviene hacer</summary><div>
+<p>La OMS recomienda a los adultos, cada semana, de 150 a 300 minutos de actividad moderada o de 75 a 150 de intensa, y ejercicios de fuerza al menos 2 días.</p>
+<p>Tres sesiones de 15 minutos suman 45. Caminar a buen paso el resto de días te acerca al objetivo, y cualquier cantidad es mejor que nada.</p>
+<h3>Cómo saber si vas bien de intensidad</h3>
+<table><tbody><tr><td>Moderada</td><td>Puedes hablar, pero no cantar</td></tr><tr><td>Intensa</td><td>Solo te salen unas palabras seguidas</td></tr><tr><td>Demasiado</td><td>Mareo o presión en el pecho: para</td></tr></tbody></table></div></details>
+<details><summary>Qué es el entrenamiento por intervalos</summary><div>
+<p>Alternas ratos de esfuerzo con cambios cortos. Así mantienes el pulso alto y haces mucho trabajo en poco tiempo.</p>
+<p>Al empezar, prioriza la técnica y alarga los cambios (ritmo Suave). Cuando la sesión te resulte fácil dos días seguidos, sube de ritmo.</p></div></details>
+</section>
+
+<section id="train" hidden>
+<div id="bar" aria-hidden="true"></div>
+<div id="mid"><div><p id="phase"></p><p id="name"></p></div><p class="n" id="time" role="timer"></p></div>
+<p id="cue"></p>
+<div id="row"><button id="easy" aria-pressed="false">Ver versión fácil</button><span id="after" style="font-weight:600;text-align:right;font-size:14.5px"></span></div>
+<div id="ctl"><button id="prev" aria-label="Ejercicio anterior"><svg class="i" viewBox="0 0 24 24"><path d="M6 5v14M18 5v14L9 12z"/></svg></button><button id="go">Pausa</button><button id="next" aria-label="Ejercicio siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M18 5v14M6 5v14l9-7z"/></svg></button></div>
+</section>
+
+<section class="v" id="done" hidden>
+<div><h1 id="dt"></h1><p class="huge n" id="d1"></p><p class="s">de ejercicio, contando los cambios</p></div>
+<dl class="fig3" style="grid-template-columns:1fr 1fr"><div><dt class="big n" id="d2"></dt><dd>ejercicios terminados</dd></div><div><dt class="big n" id="d3"></dt><dd id="d3l"></dd></div></dl>
+<div class="card" id="rc"><h3>¿Cómo ha ido?</h3><div id="rpe"><button class="sec" data-k="1" aria-pressed="false">Fácil</button><button class="sec" data-k="2" aria-pressed="false">Bien</button><button class="sec" data-k="3" aria-pressed="false">Muy duro</button></div><p id="adv" class="s" aria-live="polite"></p></div>
+<button class="pri" id="home2">Volver al inicio</button>
+</section>
+</div>
+<nav aria-label="Secciones"><button data-v="hoy"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Entreno</button><button data-v="ejer"><svg class="i" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Ejercicios</button><button data-v="prog"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Progreso</button><button data-v="cuerpo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3.2"/><path d="M5 21c0-6 3-9 7-9s7 3 7 9"/></svg>Cuerpo</button></nav>
+<div id="hudsrc" hidden><div id="hud"><button class="ic" id="quit" aria-label="Terminar entreno"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><span class="n" id="left"></span><button class="ic" id="mute"></button></div></div>
+
+<dialog id="set" aria-labelledby="sh"><div class="in">
+<div class="top"><h2 id="sh">Ajustes</h2><button class="ic sec" data-close aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div><h3>Música</h3><p class="s sm" style="margin:4px 0 10px">Pon la canción en Spotify, vuelve aquí y empieza. Los pitidos piden al móvil sonar por encima.</p><a class="b sec" id="spo" href="https://open.spotify.com" target="_blank" rel="noopener">Abrir Spotify</a></div>
+<div><h3>Pitidos</h3><div class="seg" id="vol" role="group" aria-label="Pitidos"></div></div>
+<div id="sw2"></div>
+<div><h3>Copia de seguridad</h3><p class="s sm" style="margin:4px 0 10px">Tus datos viven solo en este navegador. Cópialos y pégalos en otro móvil o guárdalos en una nota.</p><div class="ac"><button class="sec" id="bcopy">Copiar mis datos</button><button class="sec" id="bopen" aria-expanded="false">Restaurar</button></div><div id="bbox" hidden style="margin-top:10px"><textarea id="btext" aria-label="Datos copiados" placeholder="Pega aquí los datos"></textarea><button class="pri" id="brest" style="margin-top:8px">Sustituir mis datos por estos</button></div><p id="bmsg" class="s sm" aria-live="polite" style="margin-top:8px"></p></div>
+<div class="sm" style="display:grid;gap:8px"><h3>Para que todo funcione</h3><p>Deja la página a la vista: con la pantalla bloqueada el tiempo sigue, pero no hay pitidos.</p><p>En iPhone, el modo silencio también calla los pitidos.</p><p id="wl"></p><p>Si notas dolor articular, mareo o presión en el pecho, para. Si tienes una lesión o una enfermedad, consulta antes con tu médico.</p><p class="s">Teclado: espacio pausa, flechas cambian de ejercicio, M silencia.</p></div>
+</div></dialog>
+<dialog id="ask" aria-labelledby="qt"><div class="in" style="gap:10px"><h2 id="qt">¿Terminar el entreno?</h2><p id="qs"></p><button class="pri" id="qk">Seguir entrenando</button><button class="sec" id="qf">Terminar y ver resumen</button></div></dialog>
+
+<script src="js/cuerpo.js"></script>
+<script src="js/app.js"></script>
+</body></html>
