@@ -33,6 +33,7 @@ const enlace=()=>location.origin+location.pathname+'#'+W+'.'+S().m.map(c=>own(c)
 let recibido=false;
 function leer(){const h=location.hash.slice(1);if(!h)return;const[k,...m]=h.split('.');history.replaceState(null,'',location.pathname);
   // Solo la fecha: la app abre la semana que se está viendo
+  if(m.length===1&&m[0]==='compra'){vista='compra';m.length=0}
   if(!m.length&&/^\d{4}-\d\d-\d\d$/.test(k)&&key(fecha(k))===k&&fecha(k).getDay()===1){W=k;return}
   let l;try{l=m.map(c=>c[0]==='~'?'~'+decodeURIComponent(c.slice(1)).slice(0,40):c)}catch{return}
   if(!/^\d{4}-\d\d-\d\d$/.test(k)||isNaN(fecha(k))||key(fecha(k))!==k||fecha(k).getDay()!==1||l.length!==14||!l.every(ok))return;
@@ -42,17 +43,17 @@ const corta=k=>fecha(k).toLocaleDateString('es-ES',{day:'numeric',month:'short'}
 let vista='menu',sitio=0,tt=0,volver=null;
 const lista=()=>{const o={};S().m.forEach(c=>{if(!own(c)&&P[c][5])P[c][5].split('|').forEach(i=>(o[i]??=new Set()).add(P[c][0]))});return o};
 function pinta(){const s=S(),h=key(hoy);save();$('fecha').textContent=rango();$('antes').disabled=W<=mas(lunes,-7*4);
-  $('aviso').textContent=s.ok?'':s.f.length?'En amarillo, lo que has elegido tú. Cuando te guste, confírmalo.':'Es una propuesta. Toca lo que quieras cambiar y confírmala.';
+  $('aviso').innerHTML=s.ok?'':s.f.length?`<i></i><b>${s.f.length} de 14 elegidos por ti.</b> El resto es propuesta. Cuando te guste, confírmalo.`:'<b>Es una propuesta.</b> Toca el plato que quieras cambiar y, cuando te guste, confírmala.';
   $('aviso').hidden=!!s.ok;$('hecho').hidden=!s.ok;$('hecho').querySelector('span').textContent='Para cambiar un plato, tócalo.';$('menu').classList.toggle('ok',!!s.ok);
   $('dias').innerHTML=D.map((d,i)=>{const k=mas(W,i);return`<li><div class="d${k===h?' hoy':''}">${d}<b>${fecha(k).getDate()}</b></div>${[0,1].map(t=>{const j=i*2+t;return`<button data-i="${j}" class="${s.f.includes(j)&&!s.ok?'mio':''}" aria-label="${t?'Cena':'Comida'} del ${DL[i]}: ${esc(nom(s.m[j]))}. Cambiar">${esc(nom(s.m[j]))}</button>`}).join('')}</li>`}).join('');
   const L=lista(),x=new Set(s.x||[]),grupos=PASILLO.map(([n,l])=>[n,l.filter(i=>L[i])]).filter(g=>g[1].length);
-  $('lista').innerHTML=grupos.map(([n,l])=>`<h2>${n}</h2>${l.map(i=>`<label><input type="checkbox" value="${esc(i)}"${x.has(i)?' checked':''}><span>${i}</span><small>${[...L[i]].slice(0,2).join(', ')}${L[i].size>2?' y más':''}</small></label>`).join('')}`).join('')+(s.m.some(own)?'<p class="s" style="margin-top:16px">Los platos que habéis escrito a mano no están en la lista: añadid sus ingredientes.</p>':'');
+  $('lista').innerHTML=grupos.map(([n,l])=>`<div><h2>${n}</h2>${l.map(i=>`<label><input type="checkbox" value="${esc(i)}"${x.has(i)?' checked':''}><span>${i}</span><small>${[...L[i]].slice(0,2).join(', ')}${L[i].size>2?' y más':''}</small></label>`).join('')}</div>`).join('')+(s.m.some(own)?'<p class="s" style="margin-top:16px">Los platos que habéis escrito a mano no están en la lista: añadid sus ingredientes.</p>':'');
   $('menu').hidden=vista!=='menu';$('compra').hidden=vista!=='compra';$('otra').hidden=$('confirmar').hidden=vista!=='menu'||!!s.ok;$('reabrir').hidden=vista!=='menu'||!s.ok;$('enviar').hidden=vista==='menu'&&!s.ok;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
   const falta=grupos.map(([n,l])=>[n,l.filter(i=>!x.has(i))]).filter(g=>g[1].length);
   const t=vista==='menu'?`Menú del ${rango()}\n\n${D.map((d,i)=>`*${d}* ${nom(s.m[i*2])} / ${nom(s.m[i*2+1])}`).join('\n')}\n\nVer el menú y la compra: ${enlace()}`:`Lista de la compra (${rango()})\n\n${falta.map(([n,l])=>`*${n}*\n${l.map(i=>'- '+i).join('\n')}`).join('\n\n')}`;
   $('enviar').href='https://wa.me/?text='+encodeURIComponent(t);document.querySelector('footer').style.gridTemplateColumns=vista==='menu'?'':'1fr'}
 function aviso2(t,f){volver=f;$('toast').lastElementChild.hidden=!f;$('toast').firstElementChild.textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
-function pon(c){const s=S(),v=s.m[sitio],sitio0=sitio;if(c!==v){if(!own(v))B.gusto[v]=Math.max(-4,(B.gusto[v]||0)-1);if(!own(c))B.gusto[c]=Math.min(4,(B.gusto[c]||0)+1);s.m[sitio]=c}if(recibido){recibido=false;s.f=[]}if(!s.f.includes(sitio))s.f.push(sitio);$('hoja').close();pinta();if(s.ok&&c!==v)aviso2('Cambio guardado',()=>{s.m[sitio0]=v});document.querySelector(`[data-i="${sitio}"]`).focus({preventScroll:true})}
+function pon(c){const s=S(),v=s.m[sitio],sitio0=sitio,f0=[...s.f],g0={...B.gusto};if(c!==v){if(!own(v))B.gusto[v]=Math.max(-4,(B.gusto[v]||0)-1);if(!own(c))B.gusto[c]=Math.min(4,(B.gusto[c]||0)+1);s.m[sitio]=c}if(recibido){recibido=false;s.f=[]}if(!s.f.includes(sitio))s.f.push(sitio);$('hoja').close();pinta();if(c!==v)aviso2(s.ok?'Cambio guardado':'Plato cambiado',()=>{s.m[sitio0]=v;s.f=f0;B.gusto=g0});document.querySelector(`[data-i="${sitio}"]`).focus({preventScroll:true})}
 
 $('dias').onclick=e=>{const b=e.target.closest('button');if(!b)return;sitio=+b.dataset.i;const s=S(),t=sitio%2?'n':'c',act=s.m[sitio];$('ht').textContent=`${t==='n'?'Cena':'Comida'} del ${DL[sitio>>1]}`;
   const pun=k=>{const m=s.m.slice();m[sitio]=k;return nota(m,B.sem[mas(W,-7)]?.m||[])},l=(t==='n'?CE:CO).map(k=>[k,pun(k)]).sort((a,b)=>b[1]-a[1]).map(q=>q[0]).filter(k=>k!==act);
@@ -64,7 +65,7 @@ $('otra').onclick=()=>{const s=S(),v={...s,m:[...s.m],f:[...s.f]},k=W;s.m=propue
 /* Confirmado es el menú de la semana: es el que enseña la app. Se puede tocar un plato o volver a elegir */
 $('confirmar').onclick=()=>{const s=S();s.ok=true;if(!save()){s.ok=false;return aviso2('No se ha podido guardar en este navegador')}$('toast').hidden=true;pinta();scrollTo(0,0);$('app').focus({preventScroll:true})};
 $('reabrir').onclick=()=>{const s=S(),f=s.f;s.ok=false;recibido=false;if(f.length===14)s.f=[];pinta();aviso2('Cámbialo y vuelve a confirmarlo',()=>{s.ok=true;s.f=f})};
-$('app').onclick=()=>{try{sessionStorage.setItem('vista','comida')}catch{}};
+$('app').onclick=$('volver').onclick=()=>{try{sessionStorage.setItem('vista','comida')}catch{}};
 $('toast').lastElementChild.onclick=()=>{volver?.();volver=null;$('toast').hidden=true;pinta()};
 const ir=n=>{W=mas(W,n);recibido=false;$('toast').hidden=true;pinta()};$('antes').onclick=()=>ir(-7);$('luego').onclick=()=>ir(7);
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(v){vista=v;pinta();scrollTo(0,0)}};

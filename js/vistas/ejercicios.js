@@ -1,43 +1,44 @@
-/* Lista de ejercicios con su ficha */
-import{$,poner,boton,enfocar}from'./dom.js';
+/* Lista de ejercicios y ficha de cada uno, con el entrenador 3D */
+import{$,poner,boton}from'./dom.js';
 import{EJERCICIOS,MUSCULOS}from'../datos/ejercicios.js';
 import{datos,guardarCfg}from'../nucleo/almacen.js';
 import{detectarEnfoque,ejercicio,activos}from'../nucleo/rutina.js';
-import{registrar}from'./navegacion.js';
+import{registrar,mostrar}from'./navegacion.js';
 import{empezar}from'./entreno.js';
 
-/* Ejercicio abierto: es el que enseña el entrenador 3D */
+/* Ejercicio de la ficha: es el que enseña el entrenador 3D */
 export let elegido=0;
 let alElegir=()=>{};
 export const cuandoSeElija=f=>{alElegir=f};
-
-const ficha=(e,i,off)=>`<div class="dt"><dl><dt>Técnica</dt><dd>${e.c}</dd><dt>Respiración</dt><dd>${e.r}</dd><dt>Error típico</dt><dd>${e.x}</dd><dt>Versión fácil</dt><dd>${e.e}</dd></dl><div class="ac">${off?'':`<button class="pri" data-go="${i}">Empezar desde aquí</button>`}<button class="sec" data-off="${i}">${off?'Añadir a la rutina':'Quitar de la rutina'}</button></div></div>`;
+const musculos=e=>e.m.map(q=>MUSCULOS[q]).join(', ');
 
 function pintar(){
   const{cfg}=datos;
   poner('sub',`${activos(cfg).length} en tu rutina. Toca uno para verlo en 3D.`);
   $('list').innerHTML=EJERCICIOS.map((_,i)=>{
-    const e=ejercicio(i,cfg),off=cfg.off.includes(i),abierto=elegido===i,m=e.m.map(q=>MUSCULOS[q]).join(', ');
-    return`<li class="${off?'off ':''}${abierto?'sel':''}"><button class="hd" data-i="${i}" aria-expanded="${abierto}"><b class="n">${i+1}</b><span>${e.n}<small>${off?'Fuera de tu rutina':m[0].toUpperCase()+m.slice(1)}</small></span></button>${abierto?ficha(e,i,off):''}</li>`;
+    const e=ejercicio(i,cfg),off=cfg.off.includes(i),m=musculos(e);
+    return`<li${off?' class="off"':''}><button data-i="${i}"><b class="n" aria-hidden="true">${i+1}</b><span>${e.n}<small>${off?'Fuera de tu rutina':m[0].toUpperCase()+m.slice(1)}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></li>`;
   }).join('');
 }
 
-function quitarOPoner(k){
-  const{cfg}=datos;
-  if(cfg.off.includes(k))cfg.off=cfg.off.filter(x=>x!==k);
-  else if(cfg.off.length<EJERCICIOS.length-1)cfg.off.push(k); // siempre queda al menos uno
+function pintarFicha(){
+  const{cfg}=datos,e=ejercicio(elegido,cfg),off=cfg.off.includes(elegido);
+  poner('fn',e.n);poner('fm',musculos(e));
+  $('fd').innerHTML=[['Técnica',e.c],['Respiración',e.r],['Error típico',e.x],['Versión fácil',e.e]].map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
+  $('fgo').hidden=off;poner('foff',off?'Añadir a la rutina':'Quitar de la rutina');
+  $('foff').disabled=!off&&cfg.off.length>=EJERCICIOS.length-1; // siempre queda al menos uno
+}
+function abrir(i){elegido=(i+EJERCICIOS.length)%EJERCICIOS.length;alElegir();mostrar('ficha')}
+
+function quitarOPoner(){
+  const{cfg}=datos,k=elegido;
+  cfg.off=cfg.off.includes(k)?cfg.off.filter(x=>x!==k):[...cfg.off,k];
   if(detectarEnfoque(cfg.off)==='custom')cfg.mine=[...cfg.off];
-  guardarCfg();pintar();enfocar('list',`[data-off="${k}"]`);
+  guardarCfg();pintarFicha();
 }
 
-function montar(){
-  $('list').onclick=e=>{
-    const b=boton(e);if(!b)return;
-    const{i,go,off}=b.dataset;
-    if(go)return empezar(+go);
-    if(off)return quitarOPoner(+off);
-    elegido=+i;alElegir();pintar();enfocar('list',`[data-i="${i}"]`);
-    $('list').children[elegido].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  };
-}
-registrar('ejer',{pintar,montar});
+registrar('ejer',{pintar,montar(){$('list').onclick=e=>{const b=boton(e);if(b)abrir(+b.dataset.i)}}});
+registrar('ficha',{pintar:pintarFicha,montar(){
+  $('fant').onclick=()=>abrir(elegido-1);$('fsig').onclick=()=>abrir(elegido+1);
+  $('fgo').onclick=()=>empezar(elegido);$('foff').onclick=quitarOPoner;
+}});

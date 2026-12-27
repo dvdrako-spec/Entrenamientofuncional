@@ -5,7 +5,7 @@ import{planificar}from'../nucleo/rutina.js';
 import{Sesion}from'../nucleo/sesion.js';
 import{abrirSonido,sonar,decir,vibrar,pantallaEncendida}from'../nucleo/avisos.js';
 import{mmss}from'../nucleo/formato.js';
-import{registrar,mostrar,vista,alPintar}from'./navegacion.js';
+import{registrar,mostrar,vista}from'./navegacion.js';
 import{resumir}from'./final.js';
 
 /* Sesión en marcha, o null */
@@ -73,7 +73,7 @@ export function latido(){
   $('nivel').style.transform=`scaleY(${w?1-a.pos:Math.min(1,a.left/(s.pre||1))})`;
   $('app').classList.toggle('sig',!w);$('app').classList.toggle('work',on&&w);$('app').classList.toggle('rest',on&&!w);
   poner('left','Quedan '+mmss(sesion.restante));
-  poner('phase',!on?'En pausa':!w?'Prepárate':FASES[s.k]??(s.n>1?`Vuelta ${s.q} de ${s.n}`:'Trabajo'));
+  poner('phase',!on?'En pausa':!w?'Cambio: prepárate':FASES[s.k]??(s.n>1?`Trabajo, vuelta ${s.q} de ${s.n}`:'Trabajo'));
   poner('name',s.d.n);poner('time',String(a.seg));poner('cue',facil?s.d.e:s.d.c);
   pulsado($('easy'),facil);
   poner('after',S[b+1]?'Después, '+S[b+1].d.n[0].toLowerCase()+S[b+1].d.n.slice(1):'Es el último');
@@ -101,8 +101,6 @@ function anterior(){const a=sesion.ahora();saltar(a.w?a.b:a.b-1)}
 function siguiente(){const{b}=sesion.ahora();b<sesion.plan.tramos.length-1?saltar(b+1):preguntar()}
 
 function montar(){
-  $('stage').append($('hud'));
-  alPintar(()=>{$('hud').hidden=vista!=='train'});
   $('go').onclick=()=>sesion.corriendo?pausar():seguir();
   $('prev').onclick=anterior;$('next').onclick=siguiente;$('quit').onclick=preguntar;
   $('easy').onclick=()=>{facil=!facil;latido()};

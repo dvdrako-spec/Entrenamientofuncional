@@ -7,13 +7,14 @@ import{montarAjustes,alSincronizar}from'./vistas/ajustes.js';
 import{montarEntrenador}from'./vistas/entrenador.js';
 import{sesion,recuperar}from'./vistas/entreno.js';
 import'./vistas/hoy.js';
+import'./vistas/preparar.js';
 import'./vistas/ejercicios.js';
 import'./vistas/comida.js';
 import'./vistas/progreso.js';
 import'./vistas/cuerpo.js';
 import'./vistas/final.js';
 
-const NORMALES=['hoy','ejer','comida','prog','cuerpo'];
+const NORMALES=['hoy','prep','ejer','comida','prog','cuerpo','ajus'];
 
 function arrancar(guardado){ // guardado: lo que conserva la página de Claude entre versiones
   if(guardado?.view==='train'?recuperar({ts:Date.now(),...guardado}):recuperar())return;

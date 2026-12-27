@@ -109,6 +109,10 @@ test('racha semanal y músculos de los últimos 7 días',()=>{
   const hoy=new Date(2026,11,27,12),e=(dias,m)=>({ts:+new Date(2026,11,27-dias,10),m});
   const h=[e(0,[0]),e(1,[0,2]),e(7,[5]),e(8,[5]),e(15,[5])],s=semana(h,2,hoy);
   assert.deepEqual([s.van,s.racha],[2,2]);
+  // Tres semanas cumplidas hace tiempo cuentan como mejor racha aunque ahora no haya ninguna
+  const lejos=[70,72,77,79,84,86].map(n=>({ts:+new Date(2026,11,25,12)-n*864e5}));
+  assert.equal(semana(lejos,2,new Date(2026,11,25)).mejor,3);
+  assert.equal(semana([],2,new Date(2026,11,25)).mejor,0);
   assert.deepEqual(musculos(h,hoy),[2,0,1,0,0,0,0,0]);
 });
 test('formatos',()=>{

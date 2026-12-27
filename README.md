@@ -32,7 +32,7 @@ Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3
 
 | Ruta | Contenido |
 |---|---|
-| `index.html`, `css/estilos.css` | Pantallas, textos y estilos, tema claro y oscuro |
+| `index.html`, `css/` | Pantallas y textos; `tema.css` tiene colores y letras, claro y oscuro, y `estilos.css` las pantallas |
 | `js/principal.js` | Arranque |
 | `js/datos/` | Fichas de ejercicios, ritmos, enfoques, hábitos y consejos |
 | `js/nucleo/` | Lógica sin pantalla: `sesion.js` (temporizador), `rutina.js`, `almacen.js` (datos guardados), `salud.js`, `progreso.js`, `avisos.js` (sonido, voz, vibración) y `actualizar.js` (versiones nuevas) |
@@ -47,9 +47,9 @@ Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3
 
 **Añadir un ejercicio:** su movimiento en `js/3d/movimientos/` y su ficha al final de `EJERCICIOS` en `js/datos/ejercicios.js`. Los enfoques por zona se definen en ese mismo archivo.
 
-**Añadir una pantalla:** su `<section>` y su botón en `index.html`, y un archivo en `js/vistas/` que llame a `registrar()`, importado desde `js/principal.js`.
+**Añadir una pantalla:** su `<section>` y su botón en `index.html`, y un archivo en `js/vistas/` que llame a `registrar()`, importado desde `js/principal.js`. Si enseña el 3D, lleva un `<div class="hueco">`.
 
-**Color:** amarillo es trabajo y días entrenados, petróleo es cambio de ejercicio y rojo son los músculos. Las variables están al principio de `css/estilos.css`.
+**Color:** coral es trabajo y la acción principal; lima es cambio de ejercicio, lo cumplido y lo elegido. El trabajo es oscuro y el cambio claro, para notarlo de reojo. Las variables están en `css/tema.css`, que comparte el menú.
 
 **Datos guardados:** las claves de `localStorage` y su formato están en `js/nucleo/almacen.js`. Si cambian, hay que convertir los datos que la gente ya tiene. Un ajuste nuevo se sincroniza solo; si es propio de cada aparato, añádelo a `LOCALES` en `js/nucleo/nube.js`.
 
@@ -67,4 +67,4 @@ Categorías de IMC y actividad semanal: OMS. Alimentación: AESAN. Gasto en repo
 
 ## Componentes de terceros
 
-[three.js](https://threejs.org) 0.160.0 (MIT), Archivo y Gabarito (SIL OFL 1.1).
+[three.js](https://threejs.org) 0.160.0 (MIT), Manrope e Inter (SIL OFL 1.1).

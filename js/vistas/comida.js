@@ -15,7 +15,8 @@ function pintarPlato(hoy){
   const{estado,clave,menu}=window.claude?{estado:'nada'}:menuVigente(hoy),s=menu?.ok?menu:null,i=estado==='hoy'?(hoy.getDay()+6)%7*2:0;
   poner('ch',TITULO_MENU[estado]);
   $('ca').hidden=!!window.claude;poner('ca',BOTON_MENU[estado]);$('ca').href='menu/'+(clave?'#'+clave:'');
-  $('cp').innerHTML=s?(estado==='proxima'?'<p class="s">Empieza el lunes con esto:</p>':'')+[0,1].map(t=>`<div><p><span class="s sm">${t?'Cena':'Comida'}</span><b>${esc(s.n[i+t])}</b></p><p>${CONSEJOS[s.m[i+t]]||'Medio plato de verdura, un cuarto de proteína y un cuarto de hidratos.'}</p></div>`).join('')
+  $('cc').hidden=!s;$('cc').href=`menu/#${clave}.compra`;
+  $('cp').innerHTML=s?(estado==='proxima'?'<p class="s">Empieza el lunes con esto:</p>':'')+[0,1].map(t=>`<div><p><span class="s sm">${t?'Cena':'Comida'}</span><b>${esc(s.n[i+t])}</b></p><p class="s sm">${CONSEJOS[s.m[i+t]]||'Medio plato de verdura, un cuarto de proteína y un cuarto de hidratos.'}</p></div>`).join('')
     :estado==='borrador'?'<p class="s">Tienes un menú sin confirmar. Confírmalo y aquí verás la comida y la cena de cada día.</p>'
     :'<p class="s">Cuando confirméis el menú, aquí verás la comida y la cena de cada día y cómo ajustar tu plato sin cocinar dos veces.</p>';
 }

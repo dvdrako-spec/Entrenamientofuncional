@@ -54,7 +54,7 @@ function pintarPeso(){
 
   const w=svg.clientWidth||320,h=170,v=K.map(k=>k.kg),lo=Math.min(...v)-1,hi=Math.max(...v)+1;
   const X=k=>12+(D(k)-D(a))/((D(b)-D(a))||1)*(w-24),Y=k=>24+(hi-k.kg)/(hi-lo)*(h-62),f=k=>fecha(new Date(D(k)),{day:'numeric',month:'short'});
-  svg.innerHTML=`<path d="M0 ${h-26}H${w}" stroke="var(--line)"/><path d="M${K.map(k=>X(k).toFixed(1)+' '+Y(k).toFixed(1)).join('L')}" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/>${K.map(k=>`<circle cx="${X(k)}" cy="${Y(k)}" r="4.5" fill="var(--act)"/>`).join('')}<text x="2" y="${Y(a)-10}">${num(a.kg)}</text><text x="${w-2}" y="${Y(b)-10}" text-anchor="end">${num(b.kg)}</text><text x="2" y="${h-7}">${f(a)}</text><text x="${w-2}" y="${h-7}" text-anchor="end">${f(b)}</text>`;
+  svg.innerHTML=`<path d="M0 ${h-26}H${w}" stroke="var(--line)"/><path d="M${K.map(k=>X(k).toFixed(1)+' '+Y(k).toFixed(1)).join('L')}" fill="none" stroke="var(--barra)" stroke-width="3" stroke-linejoin="round"/>${K.map(k=>`<circle cx="${X(k)}" cy="${Y(k)}" r="4.5" fill="var(--barra)"/>`).join('')}<text x="2" y="${Y(a)-10}">${num(a.kg)}</text><text x="${w-2}" y="${Y(b)-10}" text-anchor="end">${num(b.kg)}</text><text x="2" y="${h-7}">${f(a)}</text><text x="${w-2}" y="${h-7}" text-anchor="end">${f(b)}</text>`;
 }
 
 function pintar(){

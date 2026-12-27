@@ -14,7 +14,7 @@ export function resumir(s){
   poner('d1',mmss(ms));poner('d2',n+' de '+plan.ejercicios);
   poner('d3',k?k[0]===k[1]?String(k[0]):k[0]+' a '+k[1]:'–');
   poner('d3l',k?'kcal aproximadas':'kcal: añade tu peso en Progreso');
-  $('rc').hidden=!cuenta;poner('adv','');$('apl').hidden=true;$('dsem').hidden=!cuenta;poner('dst',pintarSemana('dsl').titulo);
+  $('rc').hidden=!cuenta;poner('adv','');$('apl').hidden=true;$('dsem').hidden=!cuenta;{const s=pintarSemana('dsl');poner('dst',s.titulo);poner('dsn',s.nota)}
   for(const b of document.querySelectorAll('#rpe button'))pulsado(b,false);
   mostrar('done');
 }

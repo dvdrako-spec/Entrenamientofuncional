@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Menú de la semana</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Elige el menú de la semana en menos de 30 segundos y mándalo por WhatsApp.">
-<meta name="theme-color" content="#2f5fd0">
+<meta name="theme-color" content="#F5F4EF">
 <link rel="icon" href="icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icono-192.png"><link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="../css/tema.css"><link rel="stylesheet" href="menu.css">
+<script>try{const c=JSON.parse(localStorage.getItem('entreno15_v4'));if(c?c.dark:matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#111917'}}catch{}</script>
 </head><body>
 <header>
+  <a class="b" id="volver" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Entreno 15</a>
+  <h1>Menú de la semana</h1>
   <div class="paper"><button id="antes" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div><h1>Menú de la semana</h1><p id="fecha"></p></div>
+  <p id="fecha" aria-live="polite"></p>
   <button id="luego" aria-label="Semana siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </header>
 <main>
@@ -20,6 +23,6 @@
 <footer><button id="otra">Otra propuesta</button><button id="confirmar"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span>Confirmar menú</span></button><button id="reabrir">Volver a elegir</button><a id="enviar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><span>Enviar por WhatsApp</span></a></footer>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
 <dialog id="hoja" aria-labelledby="ht"><div class="top"><h2 id="ht"></h2><button id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <div id="ops"></div><form id="propio"><label for="txt">Otro plato</label><div><input id="txt" maxlength="40" autocomplete="off" placeholder="Escríbelo aquí"><button>Poner</button></div></form></dialog>
+  <p class="s">Primero, lo que mejor encaja con el resto de la semana.</p><div id="ops"></div><form id="propio" style="margin:18px 0 0"><label for="txt">O escribe otro plato</label><div><input id="txt" maxlength="40" autocomplete="off" placeholder="Otro plato"><button>Poner</button></div></form></dialog>
 <script type="module" src="menu.js"></script>
 </body></html>
