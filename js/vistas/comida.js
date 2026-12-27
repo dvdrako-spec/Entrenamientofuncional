@@ -31,12 +31,13 @@ const NOTAS={
 function pintarNecesidades(){
   const{cfg}=datos,peso=valor('peso'),alt=valor('alt'),edad=valor('edad');
   $('edad').setAttribute('aria-invalid',!!cfg.edad&&!edad);
+  const cuerpo='<button class="sec" data-ir="cuerpo">Escribir altura y peso</button>';
   const falta=edad&&edad<18?'Estos cálculos son solo para adultos.'
-    :!peso||!alt?'Falta tu altura y tu peso: escríbelos en la pestaña Cuerpo.'
-    :!edad||!cfg.sexo?'Rellena edad y sexo aquí, y altura y peso en Cuerpo.':'';
+    :!peso||!alt?'Faltan tu altura y tu peso.'
+    :!edad||!cfg.sexo?'Rellena tu edad y tu sexo.':'';
   if(falta){
     poner('neq','kcal en reposo × actividad = kcal al día');
-    $('nec').innerHTML=`<p class="s">${falta}</p>`;
+    $('nec').innerHTML=`<p class="s">${falta}</p>${falta.startsWith('Faltan')?cuerpo:''}`;
     return;
   }
   const n=necesidades({peso,alt,edad,sexo:cfg.sexo,activ:+cfg.activ,obj:cfg.obj}),a50=v=>Math.round(v/50)*50,a5=v=>Math.round(v/5)*5;

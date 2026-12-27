@@ -69,12 +69,14 @@ export function latido(){
   if(a.nuevo)sesionGuardada.guardar(sesion.estado());
 
   const on=sesion.corriendo;
-  $('app').classList.toggle('work',on&&w);$('app').classList.toggle('rest',on&&!w);
+  // El color de la pantalla baja como un depósito: se ve lo que queda sin leer el número
+  $('nivel').style.transform=`scaleY(${w?1-a.pos:Math.min(1,a.left/(s.pre||1))})`;
+  $('app').classList.toggle('sig',!w);$('app').classList.toggle('work',on&&w);$('app').classList.toggle('rest',on&&!w);
   poner('left','Quedan '+mmss(sesion.restante));
   poner('phase',!on?'En pausa':!w?'Prepárate':FASES[s.k]??(s.n>1?`Vuelta ${s.q} de ${s.n}`:'Trabajo'));
   poner('name',s.d.n);poner('time',String(a.seg));poner('cue',facil?s.d.e:s.d.c);
-  poner('easy',facil?'Ver técnica normal':'Ver versión fácil');pulsado($('easy'),facil);
-  poner('after',S[b+1]?'Después: '+S[b+1].d.n:'Es el último');
+  pulsado($('easy'),facil);
+  poner('after',S[b+1]?'Después, '+S[b+1].d.n[0].toLowerCase()+S[b+1].d.n.slice(1):'Es el último');
   poner('go',on?'Pausa':'Seguir');
   barras.forEach((e,i)=>e.style.width=(i<b?100:i===b?a.pos*100:0)+'%');
 }
