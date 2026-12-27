@@ -24,30 +24,43 @@ El código de conexión da acceso a tus datos: no lo publiques ni lo compartas. 
 
 Las pestañas de la hoja son para consultar: lo que cambies en sus columnas no vuelve a la web y se rehace en la siguiente sincronización. Puedes añadir gráficos, pestañas tuyas o columnas a la derecha. La pestaña oculta «Datos (no tocar)» es la que usa la web.
 
-## 3. Salud de Apple, con un atajo del iPhone (opcional)
+## 3. Salud de Apple (opcional)
 
-El atajo envía tus datos de hoy cada vez que se ejecuta. Repetirlo actualiza el día, no lo duplica. Crea un atajo nuevo en la app Atajos y añade estas acciones en orden. Los nombres pueden variar un poco según la versión de iOS.
+Hay dos maneras. Las dos usan el **código de conexión** de Ajustes como dirección, y repetir un envío actualiza los datos, no los duplica. El peso llega también a la gráfica de la web, salvo que ese día lo hayas escrito tú.
 
-1. **Texto**: pega aquí el código de conexión de Ajustes.
-2. **Buscar muestras médicas**: tipo **Pasos**, fecha de inicio **es hoy** y agrupar por **Día**.
-3. **Obtener detalles de muestra médica**: **Valor**. Después, **Definir variable** con el nombre `Pasos`.
-4. Repite los pasos 2 y 3 con tipo **Peso**, sin agrupar, ordenado por fecha de inicio, lo último primero, y límite 1. Variable `Peso`.
-5. Repítelos con **Frecuencia cardiaca en reposo**, igual que el peso. Variable `Pulso`.
-6. **Obtener contenido de URL**: en URL, pon el **Texto** del paso 1. Abre las opciones y elige método **POST** y cuerpo **JSON**. Añade cuatro campos de tipo **Texto**:
+| | Atajo del iPhone | App Health Auto Export |
+|---|---|---|
+| Precio | Gratis | De pago, con 7 días de prueba |
+| Pasos, peso y pulso en reposo | Sí | Sí |
+| Entrenos del Apple Watch | No: Atajos no da el detalle de cada entreno | Sí |
 
-   | Clave | Valor |
-   |---|---|
-   | `clave` | el Texto del paso 1 |
-   | `pasos` | la variable Pasos |
-   | `peso` | la variable Peso |
-   | `pulso` | la variable Pulso |
+### Con un atajo: pasos, peso y pulso
 
-7. **Mostrar resultado**: el contenido de la URL. Si va bien, dirá «Guardado: pasos 8532, peso 82,5, pulso 61».
+Crea un atajo en la app Atajos con estas acciones, en orden:
 
-Compara los pasos con los de la app Salud la primera vez. Si salen de más, es que se están sumando el iPhone y el reloj: revisa que esté puesto «agrupar por Día».
+1. **Buscar muestras médicas**: «Tipo es» **Steps** (pasos), «Fecha de inicio» **es hoy** y «Agrupar por» **Día**. Si agrupar se queda en «Ninguno», sale una lista de trozos en vez del total.
+2. **Obtener detalles de muestra médica**: **Valor**. Después, **Definir variable** con el nombre `Pasos`.
+3. Repite 1 y 2 con el tipo **Weight** (peso), sin agrupar, ordenado por fecha de inicio, lo último primero, y límite 1. Variable `Peso`.
+4. Repítelos con **Resting Heart Rate** (pulso en reposo), igual que el peso. Variable `Pulso`.
+5. **Obtener contenido de URL**: pega en la URL el código de conexión. En las opciones, elige método **POST** y cuerpo **JSON**, y añade tres campos de tipo **Texto**: `pasos`, `peso` y `pulso`, cada uno con su variable.
+6. **Mostrar resultado**. Si va bien, dirá «Guardado: pasos 8532, peso 82,5, pulso 61».
 
-El peso llega también a la gráfica de la web, salvo que ese día lo hayas escrito tú.
+Compara los pasos con los de la app Salud la primera vez.
 
-**Que se envíe solo:** en Atajos, abre **Automatización**, crea una de **Hora del día**, por ejemplo a las 23:00, elige este atajo y marca que se ejecute inmediatamente. El iPhone no deja leer Salud con la pantalla bloqueada, así que elige una hora en la que lo estés usando.
+**Que se envíe solo:** en Atajos, abre **Automatización**, crea una de **Hora del día**, elige este atajo y marca que se ejecute inmediatamente. Con la pantalla bloqueada el iPhone no deja leer Salud, así que elige una hora en la que lo estés usando.
 
-**Entrenos (opcional, y lo menos probado):** el campo `entrenos` acepta un texto con una línea por entreno, con este formato: `comienzo en ISO 8601; tipo; duración`. Por ejemplo, `2026-12-27T18:03:00+01:00; Carrera; 0:32:10`.
+### Con Health Auto Export: también los entrenos del reloj
+
+1. Instala [Health Auto Export](https://apps.apple.com/es/app/id1115567069) y dale permiso para leer Salud, entrenos incluidos. El envío automático es de la versión Premium.
+2. Crea una automatización de tipo **REST API** y pega como URL el código de conexión. No hacen falta cabeceras.
+3. Formato **JSON**, versión 2, y tipo de datos **Workouts** (entrenos). Activa que incluya las métricas del entreno y, si quieres los parciales, el recorrido. En los campos que se exportan, marca el esfuerzo.
+4. Lanza un envío a mano para probar y abre la hoja: saldrá la pestaña «Entrenos del reloj».
+5. Si también quieres pasos, peso y pulso por aquí, crea otra automatización de métricas de salud con esas tres, agrupadas por día. Entonces no necesitas el atajo.
+
+| Dato | Cómo llega |
+|---|---|
+| Duración, distancia, calorías activas y totales, desnivel, cadencia, pulso y esfuerzo | Están en el [formato que documenta la app](https://help.healthyapps.dev) |
+| Ritmo medio | Lo calcula la hoja |
+| Parciales por kilómetro | Los calcula la hoja con el GPS: pueden variar unos segundos. El recorrido no se guarda |
+| Potencia media | La app no documenta que la envíe. Si llega, la hoja la guarda; si no, la columna queda vacía |
+| Tiempo, humedad y calidad del aire | No se recogen |

@@ -77,12 +77,13 @@ function aplicar({regs}){
 /* --- Conexión --- */
 const nube=()=>{const n=leer(CLAVE);return n?.url&&n.regs?n:null};
 export const conectada=()=>!!nube()?.activa;
-/* Dirección de la aplicación web y, desde otro dispositivo, su clave: https://script.google.com/macros/s/…/exec#clave */
+/* Dirección de la aplicación web y, desde otro dispositivo, su clave: https://script.google.com/macros/s/…/exec?clave=…
+   El mismo código sirve para el atajo y las apps de Salud, que solo admiten una dirección */
 export function interpretar(texto){
-  const m=/^https:\/\/script\.google\.com\/((?:a\/)?macros\/(?:[\w.-]+\/)?)(?:u\/\d+\/)?s\/([\w-]+)\/exec(?:\?[^#]*)?(?:#([0-9a-f]{32,64}))?$/.exec(String(texto).trim());
+  const m=/^https:\/\/script\.google\.com\/((?:a\/)?macros\/(?:[\w.-]+\/)?)(?:u\/\d+\/)?s\/([\w-]+)\/exec(?:\?clave=([0-9a-f]{32,64}))?$/.exec(String(texto).trim());
   return m&&{url:`https://script.google.com/${m[1]}s/${m[2]}/exec`,clave:m[3]};
 }
-export const codigo=()=>{const n=nube();return n?n.url+'#'+n.clave:''};
+export const codigo=()=>{const n=nube();return n?n.url+'?clave='+n.clave:''};
 export const estado={error:'',ocupada:false};
 let alCambiar=()=>{},puede=()=>true,espera=0,enCurso=null;
 const avisar=datos=>alCambiar({datos});

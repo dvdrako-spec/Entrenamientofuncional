@@ -31,5 +31,5 @@ export function crearHoja(){
     Utilities:{getUuid:()=>crypto.randomUUID(),formatDate:(d,z)=>new Intl.DateTimeFormat('sv-SE',{timeZone:z}).format(d)}
   });
   vm.runInContext(codigo,g);
-  return{post:t=>g.doPost({postData:{contents:t}}).t,filas:n=>hojas[n].c.slice(0,hojas[n].getLastRow()),borrar:n=>{delete hojas[n]}};
+  return{post:(t,clave)=>g.doPost({postData:{contents:t},parameter:{clave}}).t,filas:n=>hojas[n].c.slice(0,hojas[n].getLastRow()),borrar:n=>{delete hojas[n]}};
 }
