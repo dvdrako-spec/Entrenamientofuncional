@@ -22,6 +22,10 @@ main{max-width:648px;margin:auto;padding:10px 14px}
 #dias button{background:var(--paper);text-align:left;padding:7px 10px;min-height:52px;line-height:1.18;border:1px solid var(--line)}
 #dias button.mio{background:var(--pick);color:var(--onpick);border-color:transparent}
 footer{position:fixed;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);padding:10px max(14px,calc(50vw - 310px)) calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto 1fr;gap:8px;z-index:2}
+#confirmar{background:var(--blue);color:#fff;border:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px}
+#hecho{display:flex;align-items:center;gap:10px;background:#147a43;color:#fff;border-radius:12px;padding:10px 8px 10px 12px;margin:12px 0 8px}#hecho p{flex:1;line-height:1.2}#hecho b,#hecho p span{display:block}#hecho b{font-size:18px;font-weight:800}#hecho p span{font-size:14px}
+#hecho a{background:#fff;color:#14244d;border-radius:10px;min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;white-space:nowrap}
+.ok #dias button{border:2px solid #2c9c5d}
 footer button{border:2px solid var(--line);padding:0 14px;min-height:54px}
 #enviar{background:#147a43;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;min-height:54px;font-size:17px;text-align:center;line-height:1.1}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:#14244d;color:#fff;border-radius:12px;padding:2px 6px 2px 16px;display:flex;justify-content:space-between;align-items:center;z-index:3}#toast button{color:#ffe08a;padding:0 12px}

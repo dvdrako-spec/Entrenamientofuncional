@@ -1,12 +1,13 @@
 /* Pantalla de inicio: qué toca hoy y botón de empezar */
 import{$,poner,boton,enfocar}from'./dom.js';
 import{MUSCULOS,ENFOQUES,RITMOS,LIMITES}from'../datos/ejercicios.js';
-import{datos,guardarCfg,menuDeLaSemana}from'../nucleo/almacen.js';
+import{datos,guardarCfg,menuVigente}from'../nucleo/almacen.js';
 import{detectarEnfoque,ejercicio,activos,tiempos,planificar}from'../nucleo/rutina.js';
-import{dia,lunes,limitar}from'../nucleo/formato.js';
+import{limitar}from'../nucleo/formato.js';
 import{interruptores,montarInterruptores,pintarSemana}from'./controles.js';
 import{registrar,mostrar,pintar as repintar}from'./navegacion.js';
 import{empezar}from'./entreno.js';
+import{BOTON_MENU}from'./comida.js';
 
 const minutos=cfg=>Math.round(planificar(cfg).duracion/6e4);
 /* Los músculos que más se repiten, para saber qué se trabaja sin abrir cada ejercicio */
@@ -40,11 +41,11 @@ function pintar(){
 /* Lo que toca hoy según el menú semanal (menu/), que comparte navegador con esta página */
 function pintarMenu(){
   if(window.claude)return;
-  const d=new Date(),s=menuDeLaSemana(dia(lunes(d))),i=(d.getDay()+6)%7*2;
+  const d=new Date(),{estado,clave,menu:s}=menuVigente(d),i=estado==='hoy'?(d.getDay()+6)%7*2:0;
   $('hm').hidden=false;
-  poner('hmt',s?'Hoy en el menú':'Menú de la semana');
-  poner('hma',s?'Ver semana':'Elegir');
-  poner('hmp',s?`Comida: ${s.n[i]}. Cena: ${s.n[i+1]}.`:'Ya viene pensado: cambia lo que no os apetezca y mándalo por WhatsApp.');
+  poner('hmt',estado==='hoy'?'Hoy en el menú':estado==='proxima'?'Menú confirmado':'Menú de la semana');
+  poner('hma',BOTON_MENU[estado]);$('hma').href='menu/'+(clave?'#'+clave:'');
+  poner('hmp',s?.ok?`${estado==='proxima'?'El lunes. ':''}Comida: ${s.n[i]}. Cena: ${s.n[i+1]}.`:estado==='borrador'?'Tienes un menú sin confirmar.':'Ya viene pensado: cambia lo que no os apetezca y mándalo por WhatsApp.');
 }
 
 function montar(){

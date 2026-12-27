@@ -10,7 +10,7 @@ Web para entrenar en casa sin material: 10 ejercicios por intervalos, un entrena
 - **Temporizador:** pitidos que se mezclan con la música, voz y vibración opcionales, y pantalla entera de color según la fase, que se vacía con el tiempo para verlo de reojo.
 - **Rutina:** cinco ritmos, enfoques por zona y rutina propia.
 - **Progreso:** dos partes. Entrenos: objetivo semanal, racha, músculos trabajados e historial. Cuerpo: peso, IMC, cintura entre altura y calorías, con la explicación de cada número.
-- **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando y se manda por WhatsApp. El menú viaja dentro del enlace. Incluye lista de la compra.
+- **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando, se confirma y se manda por WhatsApp. La app enseña el menú confirmado. El menú viaja dentro del enlace. Incluye lista de la compra.
 - **Comida:** plato del día según el menú, hábitos diarios y necesidades orientativas de calorías y proteína.
 - **Sin conexión:** se puede instalar en el móvil cuando se sirve por HTTPS.
 
