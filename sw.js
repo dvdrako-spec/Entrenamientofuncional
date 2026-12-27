@@ -1,7 +1,7 @@
 /* Uso sin conexión. Guarda la web entera como una sola versión: se abre al instante desde la copia
    y nunca mezcla archivos de versiones distintas. js/nucleo/actualizar.js decide cuándo se pasa a la nueva. */
 /* preparado: lo escribe npm run preparar, no lo edites a mano */
-const VERSION='2e77c3bfd2',ARCHIVOS=[
+const VERSION='5cb30a30b5',ARCHIVOS=[
   './',
   'menu/',
   'manifest.json',
@@ -72,7 +72,7 @@ self.addEventListener('install',e=>e.waitUntil(
   // no-cache: pregunta al servidor si cada archivo ha cambiado, sin volver a bajar los que siguen igual
   caches.open(CACHE).then(c=>c.addAll(ARCHIVOS.map(u=>new Request(u,{cache:'no-cache'}))))
 ));
-self.addEventListener('message',e=>{if(e.data==='activar')self.skipWaiting()});
+self.addEventListener('message',e=>{if(e.data==='activar')e.waitUntil(self.skipWaiting())});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith('entreno15-')&&k!==CACHE)await caches.delete(k);
   await self.clients.claim();
