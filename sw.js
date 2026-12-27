@@ -1,7 +1,7 @@
 /* Uso sin conexión. Guarda la web entera como una sola versión: se abre al instante desde la copia
    y nunca mezcla archivos de versiones distintas. js/nucleo/actualizar.js decide cuándo se pasa a la nueva. */
 /* preparado: lo escribe npm run preparar, no lo edites a mano */
-const VERSION='4c9d0438dc',ARCHIVOS=[
+const VERSION='60241373dd',ARCHIVOS=[
   './',
   'menu/',
   'manifest.json',
@@ -47,9 +47,8 @@ const VERSION='4c9d0438dc',ARCHIVOS=[
   'js/vistas/progreso.js',
   'vendor/three.module.min.js',
   'texturas/atleta.jpg',
+  'fuentes/archivo-latin-wdth-normal.woff2',
   'fuentes/gabarito-latin-wght-normal.woff2',
-  'fuentes/jetbrains-mono-latin-wght-normal.woff2',
-  'fuentes/plus-jakarta-sans-latin-wght-normal.woff2',
   'menu/icono.svg',
   'menu/manifest.json',
   'menu/menu.css',

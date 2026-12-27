@@ -3,7 +3,7 @@
 import{$,poner,pulsado}from'./dom.js';
 import{MUSCULOS}from'../datos/ejercicios.js';
 import{datos,guardarCfg}from'../nucleo/almacen.js';
-import{ejercicio,activos}from'../nucleo/rutina.js';
+import{ejercicio,activos,planificar}from'../nucleo/rutina.js';
 import{limitar}from'../nucleo/formato.js';
 import{alPintar,vista}from'./navegacion.js';
 import{sesion}from'./entreno.js';
@@ -34,13 +34,15 @@ function estado(dt){
     velocidad:entrenando&&!sesion?.corriendo?0:lento?.4:1,
     calma:calma.matches,          // la persona prefiere menos movimiento
     oscuro:datos.cfg.dark,
-    margenArriba:entrenando?56:34, // píxeles que tapan los controles
-    margenAbajo:52,
+    margenArriba:entrenando?56:44, // píxeles que tapan los controles
+    margenAbajo:vista==='hoy'||vista==='done'?16:52,
     camara,
     etiqueta:entrenando?'':e.n
   };
 }
 function alCambiar(movimiento){camara.base=movimiento.cam[0];if(vista!=='ejer')camara.az=null}
+/* Cifra grande detrás del entrenador: los minutos de la sesión o el número del ejercicio */
+const cifra=()=>vista==='hoy'?Math.round(planificar(datos.cfg).duracion/6e4):vista==='ejer'?elegido+1:'';
 function rotular(e){
   poner('tn',e.etiqueta);
   poner('tm',vista==='train'?'':e.musculos.slice(0,3).map(q=>MUSCULOS[q]).join(', '));
@@ -59,11 +61,12 @@ function montarGiro(){
 }
 
 export async function montarEntrenador(){
-  alPintar(()=>pulsado($('cm'),datos.cfg.mus));
+  const pintarCifra=()=>poner('cifra',String(cifra()));
+  alPintar(()=>{pulsado($('cm'),datos.cfg.mus);pintarCifra()});pintarCifra();
   $('cg').onclick=()=>{const b=camara.base;camara.az=(camara.az??b)+(Math.abs(b)<40?90:55);if(camara.az-b>330)camara.az=null};
   $('cl').onclick=()=>{lento=!lento;pulsado($('cl'),lento)};
   $('cm').onclick=()=>{datos.cfg.mus=!datos.cfg.mus;guardarCfg();pulsado($('cm'),datos.cfg.mus)};
-  cuandoSeElija(()=>{camara.az=null});
+  cuandoSeElija(()=>{camara.az=null;pintarCifra()});
   montarGiro();
   try{
     const{iniciarEscena}=await import('../3d/escena.js');

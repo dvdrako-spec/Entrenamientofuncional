@@ -4,7 +4,7 @@ import{VOLUMENES}from'../datos/ejercicios.js';
 import{datos,guardarCfg,exportar,restaurar}from'../nucleo/almacen.js';
 import{abrirSonido,sonar,decir,vibrar}from'../nucleo/avisos.js';
 import{interruptores,montarInterruptores,rellenar}from'./controles.js';
-import{alPintar,pintar as repintar}from'./navegacion.js';
+import{alPintar,abrirHoja,pintar as repintar}from'./navegacion.js';
 import{CAMPOS as CUERPO}from'./cuerpo.js';
 import{CAMPOS as COMIDA}from'./comida.js';
 
@@ -28,7 +28,7 @@ function pegar(){
 
 export function montarAjustes(){
   alPintar(pintar);
-  document.querySelector('[data-set]').onclick=()=>{$('set').showModal();$('set').scrollTop=0};
+  document.querySelector('[data-set]').onclick=()=>abrirHoja('set');
   montarInterruptores('sw2',k=>{if(k==='voice')decir('Voz activada');if(k==='vibe')vibrar(80)});
   $('vol').onclick=e=>{
     const k=boton(e)?.dataset.k;if(k===undefined)return;

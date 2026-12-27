@@ -7,10 +7,9 @@ Web para entrenar en casa sin material: 10 ejercicios por intervalos, un entrena
 ## Qué hace
 
 - **Entrenador 3D:** 10 ejercicios, 2 variantes sin saltos, calentamiento y estiramientos. Se puede girar, ralentizar y ver los músculos que trabajan.
-- **Temporizador:** pitidos que se mezclan con la música, voz y vibración opcionales, y pantalla de color según la fase.
+- **Temporizador:** pitidos que se mezclan con la música, voz y vibración opcionales, y pantalla entera de color según la fase, que se vacía con el tiempo para verlo de reojo.
 - **Rutina:** cinco ritmos, enfoques por zona y rutina propia.
-- **Progreso:** objetivo semanal, racha, músculos trabajados, peso e historial.
-- **Cuerpo:** IMC, cintura entre altura y calorías, con la explicación de cada número.
+- **Progreso:** dos partes. Entrenos: objetivo semanal, racha, músculos trabajados e historial. Cuerpo: peso, IMC, cintura entre altura y calorías, con la explicación de cada número.
 - **Menú semanal (`menu/`):** propone la semana con los platos de casa, se cambia tocando y se manda por WhatsApp. El menú viaja dentro del enlace. Incluye lista de la compra.
 - **Comida:** plato del día según el menú, hábitos diarios y necesidades orientativas de calorías y proteína.
 - **Sin conexión:** se puede instalar en el móvil cuando se sirve por HTTPS.
@@ -49,6 +48,8 @@ Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3
 
 **Añadir una pantalla:** su `<section>` y su botón en `index.html`, y un archivo en `js/vistas/` que llame a `registrar()`, importado desde `js/principal.js`.
 
+**Color:** amarillo es trabajo y días entrenados, petróleo es cambio de ejercicio y rojo son los músculos. Las variables están al principio de `css/estilos.css`.
+
 **Datos guardados:** las claves de `localStorage` y su formato están en `js/nucleo/almacen.js`. Si cambian, hay que convertir los datos que la gente ya tiene.
 
 ## Publicarla
@@ -63,4 +64,4 @@ Categorías de IMC y actividad semanal: OMS. Alimentación: AESAN. Gasto en repo
 
 ## Componentes de terceros
 
-[three.js](https://threejs.org) 0.160.0 (MIT), Plus Jakarta Sans, JetBrains Mono y Gabarito (SIL OFL 1.1).
+[three.js](https://threejs.org) 0.160.0 (MIT), Archivo y Gabarito (SIL OFL 1.1).
