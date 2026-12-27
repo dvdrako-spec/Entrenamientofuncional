@@ -1,43 +1,6 @@
-{
-/* Platos sacados de los menús anteriores de casa.
-   código: [nombre, dónde (c comida, n cena), grupo, proteína, días en que solía tocar (0 lunes), ingredientes] */
-const P={
-le:['Lentejas','c','legumbre','',[0,1,2,3],'Lentejas|Zanahoria|Cebolla|Chorizo'],
-al:['Alubias','c','legumbre','',[3,4,6],'Alubias|Cebolla|Pimiento|Chorizo'],
-ga:['Garbanzos','c','legumbre','',[1,2,5,6],'Garbanzos|Espinacas|Cebolla'],
-va:['Vainas con patata','c','verdura','',[1,2,3],'Vainas|Patatas'],
-vg:['Vainas y gyozas','c','verdura','cerdo',[3],'Vainas|Gyozas'],
-pu:['Puré de calabaza y filete','c','verdura','ternera',[1,6],'Calabaza|Patatas|Filetes de ternera'],
-pg:['Puré y gyozas','c','verdura','cerdo',[5],'Calabaza|Patatas|Gyozas'],
-pc:['Pasta con carne picada','c','pasta','ternera',[1,2,6],'Pasta|Carne picada|Tomate frito'],
-es:['Espaguetis','c','pasta','',[2],'Espaguetis|Tomate frito|Queso rallado'],
-ep:['Ensalada de pasta','c','pasta','atún',[0,2,4,5],'Pasta|Lechuga|Tomates|Atún en lata|Maíz'],
-ac:['Arroz a la cubana','c','arroz','huevo',[2,4,5],'Arroz|Huevos|Tomate frito'],
-ah:['Arroz con huevo','c','arroz','huevo',[3,4,5,6],'Arroz|Huevos'],
-en:['Ensaladilla y pechugas','c','ensaladilla','pollo',[0,4],'Patatas|Zanahoria|Huevos|Atún en lata|Mayonesa|Pechugas de pollo'],
-eg:['Ensaladilla y gyozas','c','ensaladilla','cerdo',[0],'Patatas|Zanahoria|Atún en lata|Mayonesa|Gyozas'],
-ef:['Ensalada y filetes','c','ensalada','ternera',[3],'Lechuga|Tomates|Filetes de ternera'],
-ec:['Ensalada y pechugas','c','ensalada','pollo',[6],'Lechuga|Tomates|Pechugas de pollo'],
-ab:['Albóndigas con patatas','c','carne','ternera',[5],'Carne picada|Patatas|Tomate frito|Cebolla'],
-pe:['Pollo empanado','n','','pollo',[0,1,6],'Pechugas de pollo|Huevos|Pan rallado'],
-pl:['Pechugas y ensalada','n','','pollo',[0,1],'Pechugas de pollo|Lechuga|Tomates'],
-pp:['Pechugas y patata cocida','n','','pollo',[1,4,5],'Pechugas de pollo|Patatas'],
-sa:['Salmón teriyaki con verduras','n','','pescado',[2],'Salmón|Salsa teriyaki|Calabacín|Tomates'],
-me:['Merluza con verduras','n','','pescado',[2,4],'Merluza|Calabacín|Zanahoria'],
-tf:['Tortilla francesa, pavo y atún','n','','huevo',[0,1,3,6],'Huevos|Pavo en lonchas|Atún en lata'],
-tp:['Tortilla de patatas','n','','huevo',[0,2,5,6],'Huevos|Patatas|Cebolla'],
-hp:['Huevos con patatas','n','','huevo',[0,1],'Huevos|Patatas'],
-gy:['Gyozas con huevo','n','','cerdo',[0],'Gyozas|Huevos'],
-ff:['Filetes y patata cocida','n','','ternera',[3,5],'Filetes de ternera|Patatas'],
-lo:['Lomo con patatas','n','','cerdo',[4],'Lomo|Patatas'],
-ph:['Pollo al horno','n','','pollo',[6],'Pollo entero|Patatas|Cebolla'],
-ha:['Hamburguesa','n','capricho','ternera',[4,5,6],'Hamburguesas|Pan de hamburguesa|Queso en lonchas|Lechuga|Tomates'],
-pi:['Pizza','n','capricho','',[6,4],'Pizza'],
-ss:['Salchipapas','n','capricho','cerdo',[5],'Salchichas|Patatas'],
-sw:['Sándwich','n','rápido','',[3,4],'Pan de molde|Jamón cocido|Queso en lonchas'],
-bo:['Bocata','n','rápido','',[3,4],'Pan|Jamón|Tomates'],
-fu:['Fuera de casa','cn','libre','',[],''],so:['Sobras','cn','libre','',[],'']};
-const PASILLO=[['Frutería','Zanahoria|Cebolla|Pimiento|Espinacas|Vainas|Patatas|Calabaza|Lechuga|Tomates|Calabacín'],['Carnicería y pescadería','Chorizo|Filetes de ternera|Carne picada|Pechugas de pollo|Pollo entero|Lomo|Hamburguesas|Salmón|Merluza'],['Nevera y congelador','Huevos|Gyozas|Queso rallado|Queso en lonchas|Pavo en lonchas|Jamón cocido|Jamón|Salchichas|Pizza'],['Despensa','Lentejas|Alubias|Garbanzos|Pasta|Espaguetis|Arroz|Tomate frito|Atún en lata|Maíz|Mayonesa|Pan rallado|Salsa teriyaki|Pan de hamburguesa|Pan de molde|Pan']].map(([n,l])=>[n,l.split('|')]);
+import{P,PASILLO}from'./platos.js';
+import{mantenerAlDia}from'../js/nucleo/actualizar.js';
+
 const D=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],DL=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),own=c=>c[0]==='~',nom=c=>own(c)?c.slice(1):P[c][0],ok=c=>typeof c==='string'&&(own(c)?c.length>1&&c.length<=41:Object.hasOwn(P,c));
 
@@ -98,7 +61,7 @@ $('toast').lastElementChild.onclick=()=>{volver?.();volver=null;$('toast').hidde
 const ir=n=>{W=mas(W,n);recibido=false;$('toast').hidden=true;pinta()};$('antes').onclick=()=>ir(-7);$('luego').onclick=()=>ir(7);
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(v){vista=v;pinta();scrollTo(0,0)}};
 $('lista').onchange=e=>{const s=S(),x=new Set(s.x||[]);e.target.checked?x.add(e.target.value):x.delete(e.target.value);s.x=[...x];pinta();document.querySelector(`#lista input[value="${CSS.escape(e.target.value)}"]`)?.focus({preventScroll:true})};
+let tocado=false;addEventListener('pointerdown',()=>tocado=true,{once:true});
 addEventListener('hashchange',()=>{leer();pinta()});
 leer();pinta();
-if(location.protocol==='https:')navigator.serviceWorker?.register('../sw.js').catch(()=>{});
-}
+mantenerAlDia(()=>!tocado&&!recibido);

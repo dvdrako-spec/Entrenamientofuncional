@@ -19,32 +19,43 @@ Los datos se guardan solo en el navegador (`localStorage`). No hay servidor, cue
 
 ## Usarla en local
 
-No hay que compilar ni instalar nada.
+No hay que compilar ni instalar nada. Hace falta abrirla desde un servidor: con doble clic en `index.html` el navegador bloquea los módulos.
 
 ```bash
-npm start   # http://localhost:8080 (necesita Python 3)
-npm test    # pruebas del cuerpo 3D (Node 20 o posterior)
+npm start         # http://localhost:8080 (necesita Python 3)
+npm test          # todas las pruebas (Node 22 o posterior)
+npm run preparar  # antes de subir cualquier cambio: pone al día sw.js y la precarga de index.html
 ```
 
 ## Estructura
 
+Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3D van por separado.
+
 | Ruta | Contenido |
 |---|---|
-| `index.html` | Pantallas y textos |
-| `css/estilos.css` | Estilos, tema claro y oscuro |
-| `js/cuerpo.js` | Personaje (piel, ropa, cabeza, zapatillas), huesos, cinemática inversa y movimientos |
-| `js/app.js` | Ejercicios, temporizador, progreso, datos y escena 3D |
+| `index.html`, `css/estilos.css` | Pantallas, textos y estilos, tema claro y oscuro |
+| `js/principal.js` | Arranque |
+| `js/datos/` | Fichas de ejercicios, ritmos, enfoques, hábitos y consejos |
+| `js/nucleo/` | Lógica sin pantalla: `sesion.js` (temporizador), `rutina.js`, `almacen.js` (datos guardados), `salud.js`, `progreso.js`, `avisos.js` (sonido, voz, vibración) y `actualizar.js` (versiones nuevas) |
+| `js/vistas/` | Un archivo por pantalla, más `navegacion.js`, `controles.js` y `entrenador.js` (une la app con el 3D) |
+| `js/3d/` | `escena.js`, `cuerpo.js`, `anatomia.js`, `malla.js` (se calcula en `malla.worker.js`), `materiales.js`, `cinematica.js`, `curvas.js`, `transiciones.js` y `movimientos/` |
 | `texturas/atleta.jpg` | Colores del personaje, sacados de una lámina de referencia creada con IA (Gemini) |
-| `menu/` | Menú semanal; los platos están al principio de `menu.js` |
+| `menu/` | Menú semanal; los platos están en `platos.js` |
 | `sw.js`, `manifest.json` | Instalación y uso sin conexión |
-| `pruebas/` | Mallas cerradas y apoyos firmes en cada movimiento |
+| `pruebas/`, `herramientas/` | Pruebas y preparación de cada versión |
 | `vendor/`, `fuentes/` | three.js y tipografías, con sus licencias |
 
-Para añadir un ejercicio: define su movimiento en `M` (`js/cuerpo.js`) y su ficha en `EX` (`js/app.js`). Al publicar cambios en los archivos de `sw.js`, sube el número de `CACHE`.
+**Añadir un ejercicio:** su movimiento en `js/3d/movimientos/` y su ficha al final de `EJERCICIOS` en `js/datos/ejercicios.js`. Los enfoques por zona se definen en ese mismo archivo.
+
+**Añadir una pantalla:** su `<section>` y su botón en `index.html`, y un archivo en `js/vistas/` que llame a `registrar()`, importado desde `js/principal.js`.
+
+**Datos guardados:** las claves de `localStorage` y su formato están en `js/nucleo/almacen.js`. Si cambian, hay que convertir los datos que la gente ya tiene.
 
 ## Publicarla
 
 Es una web estática: sirve cualquier alojamiento, como GitHub Pages o Cloudflare Pages, apuntando a la raíz del repositorio.
+
+Cada versión se guarda entera en el móvil. Al publicar otra, la app la descarga aparte y se recarga sola al abrirla, nunca en mitad de un entreno.
 
 ## Fuentes de los datos de salud
 
