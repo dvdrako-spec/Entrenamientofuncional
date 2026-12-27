@@ -1,8 +1,9 @@
 /* Panel de ajustes y copia de seguridad */
 import{$,poner,boton,enfocar}from'./dom.js';
 import{VOLUMENES}from'../datos/ejercicios.js';
-import{datos,guardarCfg,exportar,restaurar}from'../nucleo/almacen.js';
+import{datos,cargar,guardarCfg,exportar,restaurar}from'../nucleo/almacen.js';
 import{abrirSonido,sonar,decir,vibrar}from'../nucleo/avisos.js';
+import*as nube from'../nucleo/nube.js';
 import{interruptores,montarInterruptores,rellenar}from'./controles.js';
 import{alPintar,abrirHoja,pintar as repintar}from'./navegacion.js';
 import{CAMPOS as CUERPO}from'./cuerpo.js';
@@ -26,7 +27,36 @@ function pegar(){
   rellenar([...CUERPO,...COMIDA]);repintar();abrirCaja(false);poner('bmsg','Datos restaurados.');
 }
 
+/* Hoja de Google */
+export function pintarNube(){
+  const on=nube.conectada(),{ocupada,error}=nube.estado,t=nube.ultima();
+  $('nno').hidden=on;$('nsi').hidden=!on;$('ncon').disabled=$('nya').disabled=ocupada;
+  poner('ncon',ocupada?'Conectando…':'Conectar');
+  if(on)poner('nest',ocupada?'Sincronizando…':error||(t?`Conectada. Última vez: ${new Date(t).toLocaleString('es-ES',{weekday:'long',hour:'2-digit',minute:'2-digit'})}.`:'Conectada.'));
+}
+async function conectar(e){
+  e.preventDefault();poner('nmsg','');
+  const fallo=await nube.conectar($('nurl').value);
+  poner('nmsg',fallo||'Listo. Tus datos ya están en la hoja.');
+  if(!fallo)$('nurl').value='';
+}
+async function copiarCodigo(){
+  try{await navigator.clipboard.writeText(nube.codigo());poner('nmsg','Código copiado. Pégalo en tu otro dispositivo o en el atajo de Salud, y no lo compartas: da acceso a tus datos.')}
+  catch{poner('nmsg','El navegador no ha dejado copiar. Vuelve a intentarlo.')}
+}
+
+/* Vuelve a leer lo guardado cuando lo ha cambiado otro dispositivo u otra pestaña */
+export function alSincronizar({datos:nuevos}){
+  if(nuevos){cargar();rellenar([...CUERPO,...COMIDA].filter(k=>$(k)!==document.activeElement));repintar()}
+  pintarNube();
+}
+
 export function montarAjustes(){
+  $('nube').hidden=!!window.claude;
+  $('nform').onsubmit=conectar;$('ncop').onclick=copiarCodigo;
+  $('nya').onclick=()=>{poner('nmsg','');nube.sincronizar()};
+  $('ndes').onclick=()=>{nube.desconectar();poner('nmsg','Desconectada. Tus datos siguen aquí y en la hoja.')};
+  alPintar(pintarNube);
   alPintar(pintar);
   document.querySelector('[data-set]').onclick=()=>abrirHoja('set');
   montarInterruptores('sw2',k=>{if(k==='voice')decir('Voz activada');if(k==='vibe')vibrar(80)});
