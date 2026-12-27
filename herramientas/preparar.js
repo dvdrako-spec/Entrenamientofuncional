@@ -13,10 +13,10 @@ const entre=(s,a,b,dentro)=>{const i=s.indexOf(a),j=s.indexOf(b);if(i<0||j<i)thr
 export function preparar(){
   const js=en('js',/\.js$/),paginas={'./':'index.html','menu/':'menu/index.html'};
   // El 3D va con prioridad baja: primero lo que hace falta para poder usar la app
-  const precarga=[...js.filter(f=>!f.startsWith('js/3d/')&&f!=='js/principal.js'),'vendor/three.module.min.js',...js.filter(f=>f.startsWith('js/3d/')&&!f.endsWith('.worker.js'))];
+  const precarga=[...js.filter(f=>!f.startsWith('js/3d/')&&f!=='js/principal.js'),'vendor/three.module.min.js',...js.filter(f=>f.startsWith('js/3d/'))];
   const index=entre(texto('index.html'),'<!-- precarga: la escribe npm run preparar -->','<!-- fin precarga -->','\n'+precarga.map(f=>`<link rel="modulepreload" href="${f}"${/^(vendor|js\/3d)/.test(f)?' fetchpriority="low"':''}>`).join('\n')+'\n');
 
-  const archivos=[...Object.keys(paginas),'manifest.json','iconos/icono.svg','iconos/icono-192.png',...en('css',/\.css$/),...js,...en('vendor',/\.js$/),...en('texturas',/./),...en('fuentes',/\.woff2$/),...en('menu',/\.(js|css|json|svg)$/),'menu/icono-192.png'];
+  const archivos=[...Object.keys(paginas),'manifest.json','iconos/icono.svg','iconos/icono-192.png',...en('css',/\.css$/),...js,...en('vendor',/\.js$/),...en('modelos',/./),...en('texturas',/./),...en('fuentes',/\.woff2$/),...en('menu',/\.(js|css|json|svg)$/),'menu/icono-192.png'];
   const h=createHash('sha256');
   for(const f of archivos)h.update(f).update(f==='./'?index:leer(paginas[f]??f));
   const sw=entre(texto('sw.js'),'no lo edites a mano */\n','/* fin preparado */',`const VERSION='${h.digest('hex').slice(0,10)}',ARCHIVOS=[\n${archivos.map(f=>`  '${f}'`).join(',\n')}\n];\n`);

@@ -68,7 +68,7 @@ export async function montarEntrenador(){
   montarGiro();
   try{
     const{iniciarEscena}=await import('../3d/escena.js');
-    await iniciarEscena($('stage'),{estado,alCambiar,alPintar:rotular,textura:'texturas/atleta.jpg'});
+    await iniciarEscena($('stage'),{estado,alCambiar,alPintar:rotular,texturas:'texturas/'});
     $('msg').hidden=true;
   }catch(e){
     console.error(e);

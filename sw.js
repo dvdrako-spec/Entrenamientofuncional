@@ -1,7 +1,7 @@
 /* Uso sin conexión. Guarda la web entera como una sola versión: se abre al instante desde la copia
    y nunca mezcla archivos de versiones distintas. js/nucleo/actualizar.js decide cuándo se pasa a la nueva. */
 /* preparado: lo escribe npm run preparar, no lo edites a mano */
-const VERSION='1f169ea333',ARCHIVOS=[
+const VERSION='0b4559ee91',ARCHIVOS=[
   './',
   'menu/',
   'manifest.json',
@@ -13,9 +13,8 @@ const VERSION='1f169ea333',ARCHIVOS=[
   'js/3d/cuerpo.js',
   'js/3d/curvas.js',
   'js/3d/escena.js',
-  'js/3d/malla.js',
-  'js/3d/malla.worker.js',
   'js/3d/materiales.js',
+  'js/3d/modelo.js',
   'js/3d/movimientos/burpees.js',
   'js/3d/movimientos/calentar-estirar.js',
   'js/3d/movimientos/index.js',
@@ -47,7 +46,16 @@ const VERSION='1f169ea333',ARCHIVOS=[
   'js/vistas/navegacion.js',
   'js/vistas/progreso.js',
   'vendor/three.module.min.js',
-  'texturas/atleta.jpg',
+  'modelos/atleta.bin',
+  'modelos/atleta.json',
+  'texturas/ceja.webp',
+  'texturas/ojo.webp',
+  'texturas/pelo.webp',
+  'texturas/pestana.webp',
+  'texturas/piel.webp',
+  'texturas/ropa-n.webp',
+  'texturas/ropa.webp',
+  'texturas/zapato.webp',
   'fuentes/gabarito-latin-wght-normal.woff2',
   'fuentes/jetbrains-mono-latin-wght-normal.woff2',
   'fuentes/plus-jakarta-sans-latin-wght-normal.woff2',

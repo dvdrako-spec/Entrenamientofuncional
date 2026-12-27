@@ -3,14 +3,15 @@ import test from'node:test';
 import assert from'node:assert/strict';
 import{crearCuerpo}from'../js/3d/cuerpo.js';
 import{EJERCICIOS,CALENTAR,ESTIRAR,MUSCULOS}from'../js/datos/ejercicios.js';
-const B=crearCuerpo();
+import{readFileSync}from'node:fs';
+import{leerModelo,RUTA}from'../js/3d/modelo.js';
+const lee=e=>readFileSync(new URL('../'+RUTA+e,import.meta.url)),modelo=leerModelo(JSON.parse(lee('.json')),lee('.bin')),B=crearCuerpo(modelo);
 
-test('las mallas generadas no tienen agujeros',()=>{
-  for(const p of B.parts){
-    const ix=p.geometry.index.array,lados=new Map();
-    for(let i=0;i<ix.length;i+=3)for(let k=0;k<3;k++){const a=ix[i+k],b=ix[i+(k+1)%3],q=a<b?a+'_'+b:b+'_'+a;lados.set(q,(lados.get(q)||0)+1)}
-    const abiertos=[...lados.values()].filter(n=>n%2).length;
-    assert.equal(abiertos,0,`${abiertos} lados abiertos en ${p.name}`);
+test('las piezas del personaje están enteras y bien unidas a los huesos',()=>{
+  assert.deepEqual(modelo.piezas.map(p=>p.id).sort(),['cabeza','camiseta','cejas','cuerpo','ojos','pantalon','pelo','pestanas','zapatos']);
+  for(const p of modelo.piezas){const n=p.position.length/3;
+    assert.ok(p.position.every(v=>Math.abs(v)<1.9),p.id);assert.ok(p.index.every(i=>i<n),p.id);assert.ok(p.skinIndex.every(i=>i<modelo.huesos.length),p.id);
+    for(let i=0;i<n;i++)assert.equal(p.skinWeight[i*4]+p.skinWeight[i*4+1]+p.skinWeight[i*4+2]+p.skinWeight[i*4+3],255,p.id);
   }
 });
 for(const[n,m]of Object.entries(B.M))test(`${n}: apoyos firmes y nada bajo el suelo`,()=>{

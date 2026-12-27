@@ -38,8 +38,8 @@ Módulos de JavaScript sin compilar. Los datos, la lógica, las pantallas y el 3
 | `js/datos/` | Fichas de ejercicios, ritmos, enfoques, hábitos y consejos |
 | `js/nucleo/` | Lógica sin pantalla: `sesion.js` (temporizador), `rutina.js`, `almacen.js` (datos guardados), `salud.js`, `progreso.js`, `avisos.js` (sonido, voz, vibración) y `actualizar.js` (versiones nuevas) |
 | `js/vistas/` | Un archivo por pantalla, más `navegacion.js`, `controles.js` y `entrenador.js` (une la app con el 3D) |
-| `js/3d/` | `escena.js`, `cuerpo.js`, `anatomia.js`, `malla.js` (se calcula en `malla.worker.js`), `materiales.js`, `cinematica.js`, `curvas.js`, `transiciones.js` y `movimientos/` |
-| `texturas/atleta.jpg` | Colores del personaje, sacados de una lámina de referencia creada con IA (Gemini) |
+| `js/3d/` | `escena.js` (luz, suelo y cámara), `cuerpo.js`, `modelo.js` (lee el personaje), `anatomia.js`, `materiales.js`, `cinematica.js`, `curvas.js`, `transiciones.js` y `movimientos/` |
+| `modelos/` y `texturas/` | Personaje: cuerpo, ropa y pelo de [MakeHuman](https://static.makehumancommunity.org/about/license.html) (CC0), adaptados a la lámina de referencia. Se generan con `herramientas/personaje/` |
 | `menu/` | Menú semanal; los platos están en `platos.js` |
 | `sw.js`, `manifest.json` | Instalación y uso sin conexión |
 | `pruebas/`, `herramientas/` | Pruebas y preparación de cada versión |

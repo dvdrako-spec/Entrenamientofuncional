@@ -1,7 +1,6 @@
 /* Esqueleto y postura: los movimientos dicen dónde se apoyan manos y pies; codos y rodillas se calculan (cinemática inversa) */
 import*as THREE from'../../vendor/three.module.min.js';
-import{R,HX,THI,SHI,SX,UA,FA,A0,clamp,sm}from'./anatomia.js';
-import{REST,NAMES,BI,EJE}from'./malla.js';
+import{R,HIP,HX,THI,SHI,SX,UA,FA,A0,clamp,sm}from'./anatomia.js';
 
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Qn=()=>new THREE.Quaternion();
 const basis=(d,n)=>new THREE.Matrix4().makeBasis(n,d,n.clone().cross(d)),qb=(d,n)=>Qn().setFromRotationMatrix(basis(d,n));
@@ -19,19 +18,28 @@ export const torso=c=>{const qp=eu(c[3],c[4],c[5]),qs=qp.clone().multiply(eu(c[6
 // Altura y fondo de los hombros para una postura del tronco
 export const hombros=c=>{const t=torso(c);return t.b.add(V(0,.20,0).applyQuaternion(t.qc))};
 
-export function crearEsqueleto(){
+/* Ejes de la mano en reposo: X a lo ancho, Y hacia los dedos, Z hacia la palma. Los dedos se cierran alrededor de X */
+const EJE={};for(const[s,k]of[['L',1],['R',-1]]){const Y=V(A0[0]*k,A0[1],0),Z=V(-.6428*k,-.766,0),X=Y.clone().cross(Z);EJE[s]=[X,X.clone().multiplyScalar(.25*k).addScaledVector(Y,.75).addScaledVector(Z,.6).normalize()]}
+// Cuánto gira cada falange al cerrar la mano, en radianes: nudillo, segunda y punta
+const CIERRE=[[.30,.55,.75],[1.25,1.55,.80],[1.32,1.58,.80],[1.38,1.58,.80],[1.42,1.52,.80]];
+
+/* huesos y reposo: los de modelos/atleta.json. Son planos: cada hueso recibe posición y giro absolutos */
+export function crearEsqueleto({huesos:NAMES,reposo:REST}){
+const BI=Object.fromEntries(NAMES.map((n,i)=>[n,i])),dif=(a,b)=>V(REST[a][0]-REST[b][0],REST[a][1]-REST[b][1],REST[a][2]-REST[b][2]);
+const CUELLO=dif('neck','chest'),CABEZA=dif('head','neck');
 const bones=NAMES.map(()=>new THREE.Bone()),info={},vida={aire:0};
 const inv=NAMES.map(n=>new THREE.Matrix4().makeTranslation(-REST[n][0],-REST[n][1],-REST[n][2])),skel=new THREE.Skeleton(bones,inv);
 const root=new THREE.Group();bones.forEach((b,i)=>{b.position.set(...REST[NAMES[i]]);root.add(b)});
 const put=(n,p,q)=>{const b=bones[BI[n]];b.position.copy(p);b.quaternion.copy(q)};
 // Hueso intermedio: gira la mitad que la articulación, así el doblez no se aplasta
 const medio=(n,p,a,b)=>put(n,p,a.clone().slerp(b,.5));
-function dedos(s,p,q,g){const w=REST['hand'+s],at=(n,o,a,b)=>a.clone().add(V(REST[n][0]-o[0],REST[n][1]-o[1],REST[n][2]-o[2]).applyQuaternion(b)),giro=(e,a)=>Qn().setFromAxisAngle(V(...EJE[s][e]),a);
-  const a=at('d1'+s,w,p,q),qa=q.clone().multiply(giro(0,g*1.45)),b=at('d2'+s,REST['d1'+s],a,qa);put('d1'+s,a,qa);put('d2'+s,b,q.clone().multiply(giro(0,g*3.0)));
-  const c=at('pu'+s,w,p,q),qc=q.clone().multiply(giro(1,g*.55)),d=at('p2'+s,REST['pu'+s],c,qc);put('pu'+s,c,qc);put('p2'+s,d,q.clone().multiply(giro(1,g*1.2)))}
+function dedos(s,p,q,g){
+  for(let f=1;f<6;f++){let a=p,qa=q,antes='hand'+s;const eje=EJE[s][f===1?1:0];
+    for(let i=0;i<3;i++){const n='d'+f+(i+1)+s;a=dif(n,antes).applyQuaternion(qa).add(a);qa=qa.clone().multiply(Qn().setFromAxisAngle(eje,CIERRE[f-1][i]*g));put(n,a,qa);antes=n}}
+}
 function pose(c){
   const{qp,qs,qc,p,a,b}=torso(c);put('pelvis',p,qp);put('spine',a,qs);put('chest',b,qc);bones[BI.chest].scale.set(1+.010*vida.aire,1,1+.028*vida.aire);
-  const n=b.clone().add(V(0,.23,-.01).applyQuaternion(qc)),qn=qc.clone().multiply(eu(c[9]*.45,c[10]*.45,0)),h=n.clone().add(V(0,.11,.015).applyQuaternion(qn));put('neck',n,qn);put('head',h,qc.clone().multiply(eu(c[9],c[10],0)));
+  const n=b.clone().add(CUELLO.clone().applyQuaternion(qc)),qn=qc.clone().multiply(eu(c[9]*.45,c[10]*.45,0)),h=n.clone().add(CABEZA.clone().applyQuaternion(qn));put('neck',n,qn);put('head',h,qc.clone().multiply(eu(c[9],c[10],0)));
   let err=0,low=9;
   for(const[s,k,o]of[['L',1,NT],['R',-1,NT+NS]]){
     const[fx,fy,fz,fp,fw,tb,kn,wx,wy,wz,ab,fl,re,mo,gr]=c.slice(o,o+NS);
@@ -51,7 +59,10 @@ function pose(c){
     const qi=Qn().setFromUnitVectors(V(A0[0]*k,A0[1],0).applyQuaternion(qk),A.d1).multiply(qk);
     put('ua'+s,S,qi.clone().slerp(qg,.35));put('fa'+s,A.j,qa);medio('del'+s,S,qk,qi);medio('cod'+s,A.j,qg,qa);
     const flat=Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(1,0,0),V(0,0,1),V(0,-1,0))).multiply(HANDL[s]);
-    const qm=qa.clone().slerp(flat,clamp(mo,0,1));put('hand'+s,A.e,qm);dedos(s,A.e,qm,gr*(1-clamp(mo,0,1)));if(mo>.99)err=Math.max(err,A.e.distanceTo(T));low=Math.min(low,A.j.y);
+    const qm=qa.clone().slerp(flat,clamp(mo,0,1));put('hand'+s,A.e,qm);
+    // La muñeca reparte su giro por el antebrazo, como el radio sobre el cúbito
+    const gm=qa.clone().invert().multiply(qm),eje=V(A0[0]*k,A0[1],0),se=gm.x*eje.x+gm.y*eje.y+gm.z*eje.z,gi=Qn().set(eje.x*se,eje.y*se,eje.z*se,gm.w).normalize();
+    put('mu'+s,A.j.clone().lerp(A.e,.5),qa.clone().multiply(Qn().slerp(gi,.55)));dedos(s,A.e,qm,gr*(1-clamp(mo,0,1))-.10*clamp(mo,0,1));if(mo>.99)err=Math.max(err,A.e.distanceTo(T));low=Math.min(low,A.j.y);
   }
   info.err=err;info.low=Math.min(low,h.y-.02)}
 return{root,skel,pose,info,vida}}
