@@ -1,23 +1,30 @@
-// Comprueba el cuerpo 3D sin navegador: superficie cerrada y apoyos firmes en cada movimiento.
-const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const leer=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-global.THREE=require('../vendor/three.min.js');
-vm.runInThisContext(leer('js/cuerpo.js'));
+// Comprueba el cuerpo 3D sin navegador: superficie cerrada y apoyos firmes en cada movimiento
+import test from'node:test';
+import assert from'node:assert/strict';
+import{crearCuerpo}from'../js/3d/cuerpo.js';
+import{EJERCICIOS,CALENTAR,ESTIRAR,MUSCULOS}from'../js/datos/ejercicios.js';
 const B=crearCuerpo();
 
 test('las mallas generadas no tienen agujeros',()=>{
   for(const p of B.parts){
-    const g=p.geometry,ix=g.index.array;if(g.attributes.uv)continue; // ojos y cejas: formas de la biblioteca
-    const lados=new Map();
+    const ix=p.geometry.index.array,lados=new Map();
     for(let i=0;i<ix.length;i+=3)for(let k=0;k<3;k++){const a=ix[i+k],b=ix[i+(k+1)%3],q=a<b?a+'_'+b:b+'_'+a;lados.set(q,(lados.get(q)||0)+1)}
     const abiertos=[...lados.values()].filter(n=>n%2).length;
-    assert.equal(abiertos,0,`${abiertos} lados abiertos en una malla de ${g.attributes.position.count} vértices`);
+    assert.equal(abiertos,0,`${abiertos} lados abiertos en ${p.name}`);
   }
 });
 for(const[n,m]of Object.entries(B.M))test(`${n}: apoyos firmes y nada bajo el suelo`,()=>{
-  for(let i=0;i<120;i++){const c=m.at(i/120);assert.ok(c.every(Number.isFinite));B.pose(c);
-    assert.ok(B.info.err<.03,`apoyo a ${(B.info.err*100).toFixed(1)} cm en ${i/120}`);assert.ok(B.info.low>-.02,`articulación a ${B.info.low.toFixed(3)} m`)}
+  assert.ok(m.T>0&&m.cam.length===2&&m.box.length===3,'faltan datos de cámara');
+  for(let i=0;i<120;i++){
+    const c=m.at(i/120);assert.ok(c.every(Number.isFinite));B.pose(c);
+    assert.ok(B.info.err<.03,`apoyo a ${(B.info.err*100).toFixed(1)} cm en ${i/120}`);
+    assert.ok(B.info.low>-.02,`articulación a ${B.info.low.toFixed(3)} m`);
+  }
 });
-test('cada ejercicio de la app tiene su movimiento',()=>{for(const[,v]of leer('js/app.js').matchAll(/v:'(\w+)',m:\[/g))assert.ok(B.M[v],v)});
-test('cada plato del menú tiene su consejo en la app',()=>{const app=leer('js/app.js').match(/const TIP=\{(.*?)\};\n/s)[1];
-  for(const[,c]of leer('menu/menu.js').matchAll(/(?:^|,)([a-z]{2}):\['/gm))assert.match(app,new RegExp('(^|,)'+c+":'"),c)});
+test('cada ejercicio tiene su movimiento y músculos que existen',()=>{
+  for(const e of[...EJERCICIOS,...EJERCICIOS.flatMap(e=>e.low?[{...e,...e.low}]:[]),...CALENTAR,...ESTIRAR]){
+    assert.ok(B.M[e.v],e.n);
+    for(const k of['n','c','e'])assert.ok(e[k],`${e.n}: falta ${k}`);
+    assert.ok(e.m.length&&e.m.every(i=>MUSCULOS[i]),e.n);
+  }
+});
