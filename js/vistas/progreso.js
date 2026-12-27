@@ -10,10 +10,8 @@ import{registrar}from'./navegacion.js';
 const fecha=(d,o)=>d.toLocaleDateString('es-ES',o);
 
 function pintarSemana(){
-  const{racha,faltan,titulo}=tira('week');
-  poner('gt',titulo);
-  poner('streak',faltan<=0?`Objetivo cumplido. ${racha>1?`Llevas ${racha} semanas seguidas.`:''}`
-    :`Te ${faltan===1?'queda 1 día':`quedan ${faltan} días`} para tu objetivo.${racha?` Racha: ${racha} ${racha===1?'semana':'semanas'}.`:''}`);
+  const{titulo,nota}=tira('week');
+  poner('gt',titulo);poner('streak',nota);
 }
 
 function pintarMusculos(){

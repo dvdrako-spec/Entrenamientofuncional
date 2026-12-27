@@ -1,13 +1,14 @@
 /* Uso sin conexión. Guarda la web entera como una sola versión: se abre al instante desde la copia
    y nunca mezcla archivos de versiones distintas. js/nucleo/actualizar.js decide cuándo se pasa a la nueva. */
 /* preparado: lo escribe npm run preparar, no lo edites a mano */
-const VERSION='5cb30a30b5',ARCHIVOS=[
+const VERSION='63c0889e3b',ARCHIVOS=[
   './',
   'menu/',
   'manifest.json',
   'iconos/icono.svg',
   'iconos/icono-192.png',
   'css/estilos.css',
+  'css/tema.css',
   'js/3d/anatomia.js',
   'js/3d/cinematica.js',
   'js/3d/cuerpo.js',
@@ -28,6 +29,7 @@ const VERSION='5cb30a30b5',ARCHIVOS=[
   'js/nucleo/almacen.js',
   'js/nucleo/avisos.js',
   'js/nucleo/formato.js',
+  'js/nucleo/nube.js',
   'js/nucleo/progreso.js',
   'js/nucleo/rutina.js',
   'js/nucleo/salud.js',
@@ -44,6 +46,7 @@ const VERSION='5cb30a30b5',ARCHIVOS=[
   'js/vistas/final.js',
   'js/vistas/hoy.js',
   'js/vistas/navegacion.js',
+  'js/vistas/preparar.js',
   'js/vistas/progreso.js',
   'vendor/three.module.min.js',
   'modelos/atleta.bin',
@@ -56,8 +59,8 @@ const VERSION='5cb30a30b5',ARCHIVOS=[
   'texturas/ropa-n.webp',
   'texturas/ropa.webp',
   'texturas/zapato.webp',
-  'fuentes/archivo-latin-wdth-normal.woff2',
-  'fuentes/gabarito-latin-wght-normal.woff2',
+  'fuentes/inter-latin-wght-normal.woff2',
+  'fuentes/manrope-latin-wght-normal.woff2',
   'menu/icono.svg',
   'menu/manifest.json',
   'menu/menu.css',

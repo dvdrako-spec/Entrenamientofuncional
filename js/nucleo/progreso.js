@@ -2,14 +2,17 @@
 import{MUSCULOS}from'../datos/ejercicios.js';
 import{dia,lunes,masDias}from'./formato.js';
 
-/* Días entrenados, cuántos van esta semana y semanas seguidas cumpliendo el objetivo */
+/* Días entrenados, cuántos van esta semana, semanas seguidas cumpliendo el objetivo y la mejor racha */
 export function semana(hist,objetivo,hoy=new Date()){
   const dias=new Set(hist.filter(h=>h.ts).map(h=>dia(new Date(h.ts))));
   const cuenta=o=>{let c=0;for(let i=0;i<7;i++)if(dias.has(dia(lunes(hoy,o+i))))c++;return c};
   const van=cuenta(0);
   let racha=van>=objetivo?1:0;
   for(let o=-7;o>-700&&cuenta(o)>=objetivo;o-=7)racha++;
-  return{dias,van,racha};
+  const primera=Math.min(...hist.filter(h=>h.ts).map(h=>h.ts));
+  let mejor=racha,seguidas=0;
+  for(let o=0;o>-700&&+lunes(hoy,o+7)>primera;o-=7){seguidas=cuenta(o)>=objetivo?seguidas+1:0;mejor=Math.max(mejor,seguidas)}
+  return{dias,van,racha,mejor};
 }
 
 /* Ejercicios hechos de cada músculo en los últimos 7 días */

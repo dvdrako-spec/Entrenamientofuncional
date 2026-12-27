@@ -14,15 +14,18 @@ export function montarInterruptores(caja,alCambiar){
   };
 }
 
-/* La semana de un vistazo: rellena la lista `caja` y devuelve los días que van y lo que falta para el objetivo */
+/* La semana de un vistazo: rellena la lista `caja` y devuelve cómo contarla: título y nota */
 const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 export function pintarSemana(caja){
-  const hoy=new Date(),{goal}=datos.cfg,{dias,van,racha}=semana(datos.hist,goal,hoy);
+  const hoy=new Date(),{goal}=datos.cfg,{dias,van,racha,mejor}=semana(datos.hist,goal,hoy);
   $(caja).innerHTML=DIAS.map((n,i)=>{
     const x=lunes(hoy,i),on=dias.has(dia(x)),es=dia(x)===dia(hoy);
     return`<li class="${on?'on ':''}${es?'now':''}"${es?' aria-current="date"':''}><span aria-hidden="true">${'LMXJVSD'[i]}</span><b aria-hidden="true">${x.getDate()}</b><span class="oculto">${n} ${x.getDate()}${on?', entrenado':''}</span></li>`;
   }).join('');
-  return{goal,van,racha,faltan:goal-van,titulo:`${van} de ${goal} ${goal===1?'día':'días'} esta semana`};
+  const faltan=goal-van,semanas=n=>`${n} ${n===1?'semana':'semanas'}`;
+  const nota=(faltan<=0?'Objetivo cumplido.':`Te ${faltan===1?'queda 1 día':`quedan ${faltan} días`} para tu objetivo.`)
+    +(racha>1||racha&&faltan>0?` Racha: ${semanas(racha)}.`:'')+(mejor>1&&mejor>racha?` Tu mejor racha: ${semanas(mejor)}.`:'');
+  return{nota,titulo:`${van} de ${goal} ${goal===1?'día':'días'} esta semana`};
 }
 
 /* Campos de texto y listas unidos a un ajuste */

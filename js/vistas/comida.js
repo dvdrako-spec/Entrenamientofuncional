@@ -1,20 +1,24 @@
 /* Comida: plato de hoy, hábitos y necesidades */
 import{$,poner,boton,enfocar}from'./dom.js';
 import{CONSEJOS,HABITOS}from'../datos/comida.js';
-import{datos,guardarCfg,valor,menuDeLaSemana}from'../nucleo/almacen.js';
+import{datos,guardarCfg,valor,menuVigente}from'../nucleo/almacen.js';
 import{necesidades}from'../nucleo/salud.js';
-import{esc,num,dia,lunes,masDias}from'../nucleo/formato.js';
+import{esc,num,dia,masDias}from'../nucleo/formato.js';
 import{rellenar}from'./controles.js';
 import{registrar}from'./navegacion.js';
 
 export const CAMPOS=['edad','sexo','obj','activ'];
 
+const TITULO_MENU={hoy:'Hoy en tu plato',proxima:'Próxima semana',borrador:'Menú de la semana',nada:'Menú de la semana'};
+export const BOTON_MENU={hoy:'Ver semana',proxima:'Ver semana',borrador:'Confirmar',nada:'Elegir'};
 function pintarPlato(hoy){
-  const s=window.claude?null:menuDeLaSemana(dia(lunes(hoy))),i=(hoy.getDay()+6)%7*2;
-  poner('ch',s?'Hoy en tu plato':'Menú de la semana');
-  $('ca').hidden=!!window.claude;poner('ca',s?'Ver semana':'Elegir');
-  $('cp').innerHTML=s?[0,1].map(t=>`<div><p><span class="s sm">${t?'Cena':'Comida'}</span><b>${esc(s.n[i+t])}</b></p><p>${CONSEJOS[s.m[i+t]]||'Medio plato de verdura, un cuarto de proteína y un cuarto de hidratos.'}</p></div>`).join('')
-    :'<p class="s">Cuando elijáis el menú, aquí verás la comida y la cena de cada día y cómo ajustar tu plato sin cocinar dos veces.</p>';
+  const{estado,clave,menu}=window.claude?{estado:'nada'}:menuVigente(hoy),s=menu?.ok?menu:null,i=estado==='hoy'?(hoy.getDay()+6)%7*2:0;
+  poner('ch',TITULO_MENU[estado]);
+  $('ca').hidden=!!window.claude;poner('ca',BOTON_MENU[estado]);$('ca').href='menu/'+(clave?'#'+clave:'');
+  $('cc').hidden=!s;$('cc').href=`menu/#${clave}.compra`;
+  $('cp').innerHTML=s?(estado==='proxima'?'<p class="s">Empieza el lunes con esto:</p>':'')+[0,1].map(t=>`<div><p><span class="s sm">${t?'Cena':'Comida'}</span><b>${esc(s.n[i+t])}</b></p><p class="s sm">${CONSEJOS[s.m[i+t]]||'Medio plato de verdura, un cuarto de proteína y un cuarto de hidratos.'}</p></div>`).join('')
+    :estado==='borrador'?'<p class="s">Tienes un menú sin confirmar. Confírmalo y aquí verás la comida y la cena de cada día.</p>'
+    :'<p class="s">Cuando confirméis el menú, aquí verás la comida y la cena de cada día y cómo ajustar tu plato sin cocinar dos veces.</p>';
 }
 
 function pintarHabitos(hoy){

@@ -1,19 +1,21 @@
-/* Datos de la persona. Viven solo en este navegador (localStorage).
+/* Datos de la persona. Viven en este navegador (localStorage) y, si la persona conecta su hoja de Google, también allí (nube.js).
    Las claves y el formato no pueden cambiar sin migrar lo que ya está guardado. */
 import{EJERCICIOS,RITMOS,LIMITES,VOLUMENES}from'../datos/ejercicios.js';
 import{HABITOS}from'../datos/comida.js';
 import{detectarEnfoque}from'./rutina.js';
-import{limitar}from'./formato.js';
+import{limitar,dia,lunes}from'./formato.js';
 
 const CLAVE_CFG='entreno15_v4',CLAVES_ANTIGUAS=['entreno15_v3','entreno15_v2','entreno15'];
 const CLAVE_HIST='entreno15_hist_v3',CLAVE_SESION='entreno15_sesion',CLAVE_MENU='menu_v1';
-const MAX_HIST=200,FECHA=/^\d{4}-\d\d-\d\d$/;
+export const CLAVES={cfg:CLAVE_CFG,hist:CLAVE_HIST,menu:CLAVE_MENU};
+export const MAX_HIST=200;
+const FECHA=/^\d{4}-\d\d-\d\d$/;
 
-const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const escribir=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+export const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+export const escribir=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const borrar=k=>{try{localStorage.removeItem(k)}catch{}};
 
-const DEFECTO=()=>({
+export const AJUSTES_DEFECTO=()=>({
   mode:'estandar',cWork:40,cRest:10,cRounds:2,
   vol:.8,voice:false,vibe:true,low:false,mus:true,warm:false,cool:false,
   dark:!!globalThis.matchMedia?.('(prefers-color-scheme:dark)').matches,
@@ -25,7 +27,7 @@ const DEFECTO=()=>({
 });
 
 /* Acepta cualquier cosa guardada, copiada o antigua y devuelve ajustes válidos */
-export function limpiarCfg(o,base=DEFECTO()){
+export function limpiarCfg(o,base=AJUSTES_DEFECTO()){
   o=o&&typeof o==='object'?{...o}:{};
   const c={...base};
   if('lowImpact' in o)o.low=o.lowImpact;
@@ -50,16 +52,26 @@ export function limpiarCfg(o,base=DEFECTO()){
 export const limpiarHist=l=>l.filter(h=>h&&typeof h==='object'&&+h.ms>=0).slice(0,MAX_HIST);
 
 /* Estado compartido por toda la app. Se modifica y después se guarda. */
-export const datos={cfg:DEFECTO(),hist:[],total:0};
+export const datos={cfg:AJUSTES_DEFECTO(),hist:[],total:0};
+
+/* Lo guardado, ya revisado, sin tocar `datos` */
+export const leerCfg=(o=[CLAVE_CFG,...CLAVES_ANTIGUAS].map(leer).find(Boolean))=>limpiarCfg(o);
+export function leerHist(){
+  const h=leer(CLAVE_HIST),list=Array.isArray(h?.list)?limpiarHist(h.list):[];
+  return{list,total:+h?.total||list.length};
+}
 
 export function cargar(){
-  datos.cfg=limpiarCfg([CLAVE_CFG,...CLAVES_ANTIGUAS].map(leer).find(Boolean));
+  datos.cfg=leerCfg();
   if(detectarEnfoque(datos.cfg.off)==='custom'&&!datos.cfg.mine.length)datos.cfg.mine=[...datos.cfg.off];
-  const h=leer(CLAVE_HIST);
-  if(Array.isArray(h?.list)){datos.hist=limpiarHist(h.list);datos.total=+h.total||datos.hist.length}
+  const h=leerHist();
+  datos.hist=h.list;datos.total=h.total;
 }
-export const guardarCfg=()=>escribir(CLAVE_CFG,datos.cfg);
-export const guardarHist=()=>escribir(CLAVE_HIST,{list:datos.hist,total:datos.total});
+let guardado=()=>{};
+/* Avisa a nube.js después de guardar */
+export const alGuardar=f=>{guardado=f};
+export const guardarCfg=()=>{const ok=escribir(CLAVE_CFG,datos.cfg);guardado();return ok};
+export const guardarHist=()=>{const ok=escribir(CLAVE_HIST,{list:datos.hist,total:datos.total});guardado();return ok};
 
 export function anotarEntreno(e){
   datos.hist.unshift(e);
@@ -101,4 +113,12 @@ export const sesionGuardada={
 export function menuDeLaSemana(claveLunes){
   const s=leer(CLAVE_MENU)?.sem?.[claveLunes];
   return Array.isArray(s?.n)&&s.n.length===14&&Array.isArray(s.m)?s:null;
+}
+/* Qué menú enseñar hoy: el confirmado de esta semana; si no, el confirmado de la próxima; si no, avisa del que falta por confirmar */
+export function menuVigente(hoy){
+  const semanas=[0,7].map(o=>{const clave=dia(lunes(hoy,o));return{clave,menu:menuDeLaSemana(clave)}});
+  if(semanas[0].menu?.ok)return{estado:'hoy',...semanas[0]};
+  if(semanas[1].menu?.ok)return{estado:'proxima',...semanas[1]};
+  const b=semanas[(hoy.getDay()+6)%7>=4?1:0]; // de viernes a domingo se planea la semana siguiente, como en menu.js
+  return b.menu?{estado:'borrador',...b}:{estado:'nada'};
 }

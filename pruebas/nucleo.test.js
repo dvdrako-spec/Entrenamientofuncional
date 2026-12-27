@@ -4,7 +4,7 @@ import assert from'node:assert/strict';
 import{EJERCICIOS,ENFOQUES,RITMOS}from'../js/datos/ejercicios.js';
 import{CONSEJOS}from'../js/datos/comida.js';
 import{P,PASILLO}from'../menu/platos.js';
-import{datos,cargar,limpiarCfg,valor,exportar,restaurar,anotarEntreno,menuDeLaSemana}from'../js/nucleo/almacen.js';
+import{datos,cargar,limpiarCfg,valor,exportar,restaurar,anotarEntreno,menuDeLaSemana,menuVigente}from'../js/nucleo/almacen.js';
 import{planificar,detectarEnfoque,tiempos}from'../js/nucleo/rutina.js';
 import{Sesion}from'../js/nucleo/sesion.js';
 import{kcalSesion,imc,necesidades,CATEGORIAS}from'../js/nucleo/salud.js';
@@ -60,6 +60,15 @@ test('lee el menú de la semana que guarda la página del menú',()=>{
   assert.equal(menuDeLaSemana('2026-12-28'),null);assert.equal(menuDeLaSemana('2027-01-04'),null);
 });
 
+test('la app solo enseña como menú el que está confirmado',()=>{
+  const s=ok=>({m:Array(14).fill('le'),n:Array(14).fill('Lentejas'),ok}),pon=sem=>{guardado.menu_v1=JSON.stringify({sem})};
+  const domingo=new Date(2026,11,27),martes=new Date(2026,11,29),ver=d=>{const{estado,clave}=menuVigente(d);return[estado,clave]};
+  pon({});assert.deepEqual(ver(domingo),['nada',undefined]);
+  pon({'2026-12-28':s()});assert.deepEqual(ver(domingo),['borrador','2026-12-28']);assert.deepEqual(ver(martes),['borrador','2026-12-28']);
+  pon({'2026-12-28':s(true)});assert.deepEqual(ver(domingo),['proxima','2026-12-28']);assert.deepEqual(ver(martes),['hoy','2026-12-28']);
+  pon({'2026-12-21':s(true),'2026-12-28':s(true)});assert.deepEqual(ver(domingo),['hoy','2026-12-21']);
+});
+
 const nueva=cfg=>{const r={t:0},s=new Sesion(planificar(limpiarCfg(cfg)),()=>r.t);return{r,s,hasta(t){const l=[];while(r.t<t){r.t+=100;l.push(...s.avanzar().avisos)}return l}}};
 test('una sesión entera cuenta todo el tiempo y avisa en cada fase',()=>{
   const{s,hasta}=nueva({mode:'expres'});s.seguir();
@@ -100,6 +109,10 @@ test('racha semanal y músculos de los últimos 7 días',()=>{
   const hoy=new Date(2026,11,27,12),e=(dias,m)=>({ts:+new Date(2026,11,27-dias,10),m});
   const h=[e(0,[0]),e(1,[0,2]),e(7,[5]),e(8,[5]),e(15,[5])],s=semana(h,2,hoy);
   assert.deepEqual([s.van,s.racha],[2,2]);
+  // Tres semanas cumplidas hace tiempo cuentan como mejor racha aunque ahora no haya ninguna
+  const lejos=[70,72,77,79,84,86].map(n=>({ts:+new Date(2026,11,25,12)-n*864e5}));
+  assert.equal(semana(lejos,2,new Date(2026,11,25)).mejor,3);
+  assert.equal(semana([],2,new Date(2026,11,25)).mejor,0);
   assert.deepEqual(musculos(h,hoy),[2,0,1,0,0,0,0,0]);
 });
 test('formatos',()=>{
